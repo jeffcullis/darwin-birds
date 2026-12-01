@@ -63,9 +63,38 @@ tdwg_terms <- add_dwc_term_sets(tdwg_terms)
 head(tdwg_terms)
 ```
 
+## Term Versions CSV
+
+First, download the `term_versions.csv` file from the TDWG Github repo to `data/external/tdwg/`, and then load it into a dataframe.
+
+```{r}
+term_versions_url <- "https://github.com/tdwg/dwc/raw/refs/heads/master/vocabulary/term_versions.csv"
+term_versions_path <- find_root_file("data", "external", "tdwg", "term_versions.csv", criterion = is_rstudio_project)
+curl_download(term_versions_url, term_versions_path)
+term_versions_df <- read_csv(term_versions_path)
+head(term_versions_df)
+```
+
+Next, for each of the terms in the `tdwg_terms` dataframe, add the date that this term was minted as a new column in the dataframe.
+
+```{r}
+source(find_root_file("functions", "dwc_minted_on.R", criterion = is_rstudio_project))
+tdwg_terms <- add_dwc_minted_on(tdwg_terms, term_versions_df)
+head(tdwg_terms)
+```
+
+Write the updated `tdwg_terms` dataframe to a CSV file.
+
+```{r}
+tdwg_terms_path <- find_rstudio_root_file("data", "processed", "tdwg_dwc_terms.csv")
+write_csv(tdwg_terms, tdwg_terms_path)
+```
+
 ## Check for duplicated terms
 
-Summarize information about duplicates, based on the classes the term is a member of
+There are duplicates present in the term_names column, so typically the qualified_name field is what is used to get a unique identifier for the term, as it includes the namespace. However, there may be instances where we want to use the term_name as a unique identifier, so we will attempt to de-duplicate on the term_name, and store the extra information in additional fields.
+
+First, summarize information about duplicates, based on the classes the term is a member of.
 
 ```{r}
 tdwg_dupes <- tdwg_terms |> group_by(term_name) |> filter(n() > 1) |> summarize(copies = n(), classes = paste(sort(unique(class)), collapse = ", "))
@@ -93,37 +122,17 @@ Towards simplifying this term list somewhat, we will next run a function that wi
 
 ```{r}
 source(find_rstudio_root_file("functions", "dwc_iri_terms.R"))
-tdwg_terms <- merge_dwc_iri_terms(tdwg_terms)
-head(tdwg_terms)
+tdwg_terms_unique <- merge_dwc_iri_terms(tdwg_terms)
+head(tdwg_terms_unique)
 ```
 
 ```{r}
-nrow(tdwg_terms)
+nrow(tdwg_terms_unique)
 ```
 
-## Term Versions CSV
-
-First, download the `term_versions.csv` file from the TDWG Github repo to `data/external/tdwg/`, and then load it into a dataframe.
+Write the unique terms list to a separate CSV file.
 
 ```{r}
-term_versions_url <- "https://github.com/tdwg/dwc/raw/refs/heads/master/vocabulary/term_versions.csv"
-term_versions_path <- find_root_file("data", "external", "tdwg", "term_versions.csv", criterion = is_rstudio_project)
-curl_download(term_versions_url, term_versions_path)
-term_versions_df <- read_csv(term_versions_path)
-head(term_versions_df)
-```
-
-Next, for each of the terms in the `tdwg_terms` dataframe, add the date that this term was minted as a new column in the dataframe.
-
-```{r}
-source(find_root_file("functions", "dwc_minted_on.R", criterion = is_rstudio_project))
-tdwg_terms <- add_dwc_minted_on(tdwg_terms, term_versions_df)
-head(tdwg_terms)
-```
-
-Write the updated `tdwg_terms` dataframe to a CSV file.
-
-```{r}
-tdwg_terms_path <- find_rstudio_root_file("data", "interim", "tdwg_dwc_terms.csv")
-write_csv(tdwg_terms, tdwg_terms_path)
+tdwg_terms_unique_path <- find_rstudio_root_file("data", "processed", "tdwg_dwc_terms_unique.csv")
+write_csv(tdwg_terms_unique, tdwg_terms_unique_path)
 ```

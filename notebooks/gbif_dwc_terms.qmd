@@ -3,21 +3,100 @@ title: "GBIF Darwin Core Terms"
 format: html
 ---
 
-Note: It is assumed that the [TDWG terms notebook](tdwg_dwc_terms.qmd) has already been run, so that the `data/interim/
+```{r}
+library(rprojroot)
+library(dplyr)
+library(readr)
+```
+
+Note: It is assumed that the [TDWG terms notebook](tdwg_dwc_terms.qmd) has already been run, so that the `data/processed/tdwg_dwc_terms.csv` file has been created.
 
 From the [GBIF technical documentation](https://techdocs.gbif.org/en/openapi/):
 
 > Most of the GBIF API is currently at version 1
 
-The terms json can be accessed at:
-https://api.gbif.org/v1/occurrence/term
+The terms json can be accessed at: https://api.gbif.org/v1/occurrence/term
 
-Run a function to download the GBIF terms JSON and save it to `data/external/gbif_dwc_terms.csv`.
+## Download the GBIF terms
+
+Run a function to download the GBIF terms JSON, reformat it as a data frame and save the data frame to `data/external/gbif_dwc_terms.csv`.
 
 ```{r}
-source(rprojroot::find_root_file("functions", "gbif_dwc_terms.R",
-  criterion = rprojroot::is_rstudio_project))
+source(find_rstudio_root_file("functions", "gbif_dwc_terms.R"))
 gbif_terms <- get_gbif_dwc_terms() # fetch + write CSV
 # gbif_terms <- get_gbif_dwc_terms(out_file = NULL)  # data frame only
+head(gbif_terms)
 ```
 
+```{r}
+nrow(gbif_terms)
+```
+
+Check for duplicates
+
+```{r}
+length(unique(gbif_terms$simple_name))
+```
+
+All simple_name terms are unique.
+
+## Rename GBIF Columns
+
+Prefix the column names in gbif_terms with 'gbif\_' so that after joining with tdwg_terms the origin will be clear.
+
+```{r}
+gbif_terms <- gbif_terms |> rename(gbif_simple_name = simple_name, gbif_qualified_name = qualified_name, gbif_source = source, gbif_group = group)
+gbif_terms$gbif = TRUE
+gbif_terms
+```
+
+## Load TDWG DwC Terms
+
+In order to compare GBIF DwC terms with TDWG DwC terms, will first load the TDWG CSV.
+
+```{r}
+tdwg_terms_path <- find_rstudio_root_file("data", "processed", "tdwg_dwc_terms.csv")
+tdwg_terms <- read_csv(tdwg_terms_path)
+tdwg_terms$tdwg = TRUE
+```
+
+## Merging GBIF and TDWG Term Lists
+
+Use a `full_join()` to get all rows from both tdwg_terms and gbif_terms, matching on tdwg_terms.identifier = gbif_terms.qualified_name where possible.
+
+```{r}
+tdwg_gbif_terms = full_join(tdwg_terms, gbif_terms, by = c("identifier" = "gbif_qualified_name"))
+tdwg_gbif_terms
+```
+
+Set the tdwg values that are NA to FALSE, and do the same for gbif.
+
+```{r}
+tdwg_gbif_terms$tdwg[is.na(tdwg_gbif_terms$tdwg)] <- FALSE
+tdwg_gbif_terms$gbif[is.na(tdwg_gbif_terms$gbif)] <- FALSE
+```
+
+Write the data frame to a CSV file.
+
+```{r}
+tdwg_gbif_terms_path <- find_rstudio_root_file("data", "processed", "tdwg_gbif_dwc_terms.csv")
+write_csv(tdwg_gbif_terms, tdwg_gbif_terms_path)
+```
+
+List the terms present in GBIF that are not in TDWG.
+
+```{r}
+tdwg_gbif_terms |> filter(tdwg == FALSE, gbif == TRUE) |> select(gbif_simple_name, gbif_group)
+```
+
+List the terms present in TDWG that are not in GBIF.
+
+```{r}
+tdwg_gbif_terms |> filter(tdwg == TRUE, gbif == FALSE) |> select(term_name, identifier, class)
+```
+
+List the terms present in both TDWG and GBIF.
+
+```{r}
+tdwg_gbif_terms |> filter(tdwg == TRUE, gbif == TRUE) |> select(term_name, identifier, class)
+```
