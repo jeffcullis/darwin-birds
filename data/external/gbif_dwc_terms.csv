@@ -1,4 +1,4 @@
-gbifName,qualifiedName,source,group
+simple_name,qualified_name,source,group
 accessRights,http://purl.org/dc/terms/accessRights,DcTerm,
 bibliographicCitation,http://purl.org/dc/terms/bibliographicCitation,DcTerm,
 language,http://purl.org/dc/terms/language,DcTerm,

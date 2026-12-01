@@ -1,0 +1,1511 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>GBIF Darwin Core Terms – Darwin Core and BMDE</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-7b82a6119144b28700c9a8a4de5fe37f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="quarto-light">
+
+<div id="quarto-search-results"></div>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#download-the-gbif-terms" id="toc-download-the-gbif-terms" class="nav-link active" data-scroll-target="#download-the-gbif-terms">Download the GBIF terms</a></li>
+  <li><a href="#rename-gbif-columns" id="toc-rename-gbif-columns" class="nav-link" data-scroll-target="#rename-gbif-columns">Rename GBIF Columns</a></li>
+  <li><a href="#load-tdwg-dwc-terms" id="toc-load-tdwg-dwc-terms" class="nav-link" data-scroll-target="#load-tdwg-dwc-terms">Load TDWG DwC Terms</a></li>
+  <li><a href="#merging-gbif-and-tdwg-term-lists" id="toc-merging-gbif-and-tdwg-term-lists" class="nav-link" data-scroll-target="#merging-gbif-and-tdwg-term-lists">Merging GBIF and TDWG Term Lists</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">GBIF Darwin Core Terms</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(rprojroot)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>
+Attaching package: 'dplyr'</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>The following objects are masked from 'package:stats':
+
+    filter, lag</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>The following objects are masked from 'package:base':
+
+    intersect, setdiff, setequal, union</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(readr)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Note: It is assumed that the <a href="./tdwg_dwc_terms.html">TDWG terms notebook</a> has already been run, so that the <code>data/processed/tdwg_dwc_terms.csv</code> file has been created.</p>
+<p>From the <a href="https://techdocs.gbif.org/en/openapi/">GBIF technical documentation</a>:</p>
+<blockquote class="blockquote">
+<p>Most of the GBIF API is currently at version 1</p>
+</blockquote>
+<p>The terms json can be accessed at: https://api.gbif.org/v1/occurrence/term</p>
+<section id="download-the-gbif-terms" class="level2">
+<h2 class="anchored" data-anchor-id="download-the-gbif-terms">Download the GBIF terms</h2>
+<p>Run a function to download the GBIF terms JSON, reformat it as a data frame and save the data frame to <code>data/external/gbif_dwc_terms.csv</code>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="fu">find_rstudio_root_file</span>(<span class="st">"functions"</span>, <span class="st">"gbif_dwc_terms.R"</span>))</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>gbif_terms <span class="ot">&lt;-</span> <span class="fu">get_gbif_dwc_terms</span>() <span class="co"># fetch + write CSV</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Wrote 251 GBIF terms -&gt; /home/jcullis/projects/darwin-birds/data/external/gbif_dwc_terms.csv</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># gbif_terms &lt;- get_gbif_dwc_terms(out_file = NULL)  # data frame only</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(gbif_terms)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>            simple_name                                 qualified_name source
+1          accessRights          http://purl.org/dc/terms/accessRights DcTerm
+2 bibliographicCitation http://purl.org/dc/terms/bibliographicCitation DcTerm
+3              language              http://purl.org/dc/terms/language DcTerm
+4               license               http://purl.org/dc/terms/license DcTerm
+5              modified              http://purl.org/dc/terms/modified DcTerm
+6             publisher             http://purl.org/dc/terms/publisher DcTerm
+  group
+1  &lt;NA&gt;
+2  &lt;NA&gt;
+3  &lt;NA&gt;
+4  &lt;NA&gt;
+5  &lt;NA&gt;
+6  &lt;NA&gt;</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(gbif_terms)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 251</code></pre>
+</div>
+</div>
+<p>Check for duplicates</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">length</span>(<span class="fu">unique</span>(gbif_terms<span class="sc">$</span>simple_name))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 251</code></pre>
+</div>
+</div>
+<p>All simple_name terms are unique.</p>
+</section>
+<section id="rename-gbif-columns" class="level2">
+<h2 class="anchored" data-anchor-id="rename-gbif-columns">Rename GBIF Columns</h2>
+<p>Prefix the column names in gbif_terms with ‘gbif_’ so that after joining with tdwg_terms the origin will be clear.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>gbif_terms <span class="ot">&lt;-</span> gbif_terms <span class="sc">|&gt;</span> <span class="fu">rename</span>(<span class="at">gbif_simple_name =</span> simple_name, <span class="at">gbif_qualified_name =</span> qualified_name, <span class="at">gbif_source =</span> source, <span class="at">gbif_group =</span> group)</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>gbif_terms<span class="sc">$</span>gbif <span class="ot">=</span> <span class="cn">TRUE</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>gbif_terms</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>                       gbif_simple_name
+1                          accessRights
+2                 bibliographicCitation
+3                              language
+4                               license
+5                              modified
+6                             publisher
+7                            references
+8                          rightsHolder
+9                                  type
+10                                  day
+11                         endDayOfYear
+12                            eventDate
+13                              eventID
+14                         eventRemarks
+15                            eventTime
+16                            eventType
+17                           fieldNotes
+18                          fieldNumber
+19                   fundingAttribution
+20                 fundingAttributionID
+21                              habitat
+22                                month
+23                        parentEventID
+24                            projectID
+25                         projectTitle
+26                       sampleSizeUnit
+27                      sampleSizeValue
+28                       samplingEffort
+29                     samplingProtocol
+30                       startDayOfYear
+31                    verbatimEventDate
+32                                 year
+33                                  bed
+34             earliestAgeOrLowestStage
+35          earliestEonOrLowestEonothem
+36          earliestEpochOrLowestSeries
+37           earliestEraOrLowestErathem
+38         earliestPeriodOrLowestSystem
+39                            formation
+40                  geologicalContextID
+41                                group
+42          highestBiostratigraphicZone
+43              latestAgeOrHighestStage
+44           latestEonOrHighestEonothem
+45           latestEpochOrHighestSeries
+46            latestEraOrHighestErathem
+47          latestPeriodOrHighestSystem
+48              lithostratigraphicTerms
+49           lowestBiostratigraphicZone
+50                               member
+51                       dateIdentified
+52                     identificationID
+53              identificationQualifier
+54             identificationReferences
+55                identificationRemarks
+56     identificationVerificationStatus
+57                         identifiedBy
+58                       identifiedByID
+59                           typeStatus
+60               verbatimIdentification
+61                            continent
+62                  coordinatePrecision
+63        coordinateUncertaintyInMeters
+64                              country
+65                          countryCode
+66                               county
+67                      decimalLatitude
+68                     decimalLongitude
+69                         footprintSRS
+70                  footprintSpatialFit
+71                         footprintWKT
+72                        geodeticDatum
+73                 georeferenceProtocol
+74                  georeferenceRemarks
+75                  georeferenceSources
+76                      georeferencedBy
+77                    georeferencedDate
+78                      higherGeography
+79                    higherGeographyID
+80                               island
+81                          islandGroup
+82                             locality
+83                  locationAccordingTo
+84                           locationID
+85                      locationRemarks
+86                 maximumDepthInMeters
+87  maximumDistanceAboveSurfaceInMeters
+88             maximumElevationInMeters
+89                 minimumDepthInMeters
+90  minimumDistanceAboveSurfaceInMeters
+91             minimumElevationInMeters
+92                         municipality
+93                pointRadiusSpatialFit
+94                        stateProvince
+95             verbatimCoordinateSystem
+96                  verbatimCoordinates
+97                        verbatimDepth
+98                    verbatimElevation
+99                     verbatimLatitude
+100                    verbatimLocality
+101                   verbatimLongitude
+102                         verbatimSRS
+103                       verticalDatum
+104                           waterBody
+105                 associatedSequences
+106                         disposition
+107                    materialEntityID
+108               materialEntityRemarks
+109                        preparations
+110                       verbatimLabel
+111                    materialSampleID
+112                     measurementType
+113                     associatedMedia
+114               associatedOccurrences
+115                associatedReferences
+116                      associatedTaxa
+117                            behavior
+118                               caste
+119                       catalogNumber
+120               degreeOfEstablishment
+121                  establishmentMeans
+122      georeferenceVerificationStatus
+123                     individualCount
+124                           lifeStage
+125                        occurrenceID
+126                   occurrenceRemarks
+127                    occurrenceStatus
+128                    organismQuantity
+129                organismQuantityType
+130                 otherCatalogNumbers
+131                             pathway
+132                        recordNumber
+133                          recordedBy
+134                        recordedByID
+135               reproductiveCondition
+136                                 sex
+137                            vitality
+138                 associatedOrganisms
+139                          organismID
+140                        organismName
+141                     organismRemarks
+142                       organismScope
+143             previousIdentifications
+144                       basisOfRecord
+145                      collectionCode
+146                        collectionID
+147                 dataGeneralizations
+148                           datasetID
+149                         datasetName
+150                   dynamicProperties
+151                 informationWithheld
+152                     institutionCode
+153                       institutionID
+154                ownerInstitutionCode
+155                   acceptedNameUsage
+156                 acceptedNameUsageID
+157                               class
+158                     cultivarEpithet
+159                              family
+160                         genericName
+161                               genus
+162                higherClassification
+163                 infragenericEpithet
+164                infraspecificEpithet
+165                             kingdom
+166                     nameAccordingTo
+167                   nameAccordingToID
+168                     namePublishedIn
+169                   namePublishedInID
+170                 namePublishedInYear
+171                   nomenclaturalCode
+172                 nomenclaturalStatus
+173                               order
+174                   originalNameUsage
+175                 originalNameUsageID
+176                     parentNameUsage
+177                   parentNameUsageID
+178                              phylum
+179                      scientificName
+180            scientificNameAuthorship
+181                    scientificNameID
+182                     specificEpithet
+183                           subfamily
+184                            subgenus
+185                            subtribe
+186                         superfamily
+187                      taxonConceptID
+188                             taxonID
+189                           taxonRank
+190                        taxonRemarks
+191                     taxonomicStatus
+192                               tribe
+193                   verbatimTaxonRank
+194                      vernacularName
+195                           level0Gid
+196                          level0Name
+197                           level1Gid
+198                          level1Name
+199                           level2Gid
+200                          level2Name
+201                           level3Gid
+202                          level3Name
+203                         lastCrawled
+204                          lastParsed
+205                            protocol
+206                          datasetKey
+207                   publishingCountry
+208                       dnaSequenceID
+209                        typifiedName
+210                               depth
+211                       depthAccuracy
+212        distanceFromCentroidInMeters
+213                           elevation
+214                   elevationAccuracy
+215                          gbifRegion
+216               publishedByGbifRegion
+217            relativeOrganismQuantity
+218                     biostratigraphy
+219                              gbifID
+220                      geologicalTime
+221                       hasCoordinate
+222                 hasGeospatialIssues
+223                         isSequenced
+224                               issue
+225                     lastInterpreted
+226                   lithostratigraphy
+227                           mediaType
+228                   nonTaxonomicIssue
+229                         repatriated
+230                      taxonomicIssue
+231                          isInvasive
+232              acceptedScientificName
+233                    acceptedTaxonKey
+234                        checklistKey
+235                            classKey
+236                           familyKey
+237                            genusKey
+238                          kingdomKey
+239                            orderKey
+240                           phylumKey
+241                             species
+242                          speciesKey
+243                        subfamilyKey
+244                         subgenusKey
+245                         subtribeKey
+246                      superfamilyKey
+247                            taxonKey
+248                            tribeKey
+249              verbatimScientificName
+250                 iucnRedListCategory
+251                   measurementTypeID
+                                                 gbif_qualified_name
+1                              http://purl.org/dc/terms/accessRights
+2                     http://purl.org/dc/terms/bibliographicCitation
+3                                  http://purl.org/dc/terms/language
+4                                   http://purl.org/dc/terms/license
+5                                  http://purl.org/dc/terms/modified
+6                                 http://purl.org/dc/terms/publisher
+7                                http://purl.org/dc/terms/references
+8                              http://purl.org/dc/terms/rightsHolder
+9                                      http://purl.org/dc/terms/type
+10                                  http://rs.tdwg.org/dwc/terms/day
+11                         http://rs.tdwg.org/dwc/terms/endDayOfYear
+12                            http://rs.tdwg.org/dwc/terms/eventDate
+13                              http://rs.tdwg.org/dwc/terms/eventID
+14                         http://rs.tdwg.org/dwc/terms/eventRemarks
+15                            http://rs.tdwg.org/dwc/terms/eventTime
+16                            http://rs.tdwg.org/dwc/terms/eventType
+17                           http://rs.tdwg.org/dwc/terms/fieldNotes
+18                          http://rs.tdwg.org/dwc/terms/fieldNumber
+19                   http://rs.tdwg.org/dwc/terms/fundingAttribution
+20                 http://rs.tdwg.org/dwc/terms/fundingAttributionID
+21                              http://rs.tdwg.org/dwc/terms/habitat
+22                                http://rs.tdwg.org/dwc/terms/month
+23                        http://rs.tdwg.org/dwc/terms/parentEventID
+24                            http://rs.tdwg.org/dwc/terms/projectID
+25                         http://rs.tdwg.org/dwc/terms/projectTitle
+26                       http://rs.tdwg.org/dwc/terms/sampleSizeUnit
+27                      http://rs.tdwg.org/dwc/terms/sampleSizeValue
+28                       http://rs.tdwg.org/dwc/terms/samplingEffort
+29                     http://rs.tdwg.org/dwc/terms/samplingProtocol
+30                       http://rs.tdwg.org/dwc/terms/startDayOfYear
+31                    http://rs.tdwg.org/dwc/terms/verbatimEventDate
+32                                 http://rs.tdwg.org/dwc/terms/year
+33                                  http://rs.tdwg.org/dwc/terms/bed
+34             http://rs.tdwg.org/dwc/terms/earliestAgeOrLowestStage
+35          http://rs.tdwg.org/dwc/terms/earliestEonOrLowestEonothem
+36          http://rs.tdwg.org/dwc/terms/earliestEpochOrLowestSeries
+37           http://rs.tdwg.org/dwc/terms/earliestEraOrLowestErathem
+38         http://rs.tdwg.org/dwc/terms/earliestPeriodOrLowestSystem
+39                            http://rs.tdwg.org/dwc/terms/formation
+40                  http://rs.tdwg.org/dwc/terms/geologicalContextID
+41                                http://rs.tdwg.org/dwc/terms/group
+42          http://rs.tdwg.org/dwc/terms/highestBiostratigraphicZone
+43              http://rs.tdwg.org/dwc/terms/latestAgeOrHighestStage
+44           http://rs.tdwg.org/dwc/terms/latestEonOrHighestEonothem
+45           http://rs.tdwg.org/dwc/terms/latestEpochOrHighestSeries
+46            http://rs.tdwg.org/dwc/terms/latestEraOrHighestErathem
+47          http://rs.tdwg.org/dwc/terms/latestPeriodOrHighestSystem
+48              http://rs.tdwg.org/dwc/terms/lithostratigraphicTerms
+49           http://rs.tdwg.org/dwc/terms/lowestBiostratigraphicZone
+50                               http://rs.tdwg.org/dwc/terms/member
+51                       http://rs.tdwg.org/dwc/terms/dateIdentified
+52                     http://rs.tdwg.org/dwc/terms/identificationID
+53              http://rs.tdwg.org/dwc/terms/identificationQualifier
+54             http://rs.tdwg.org/dwc/terms/identificationReferences
+55                http://rs.tdwg.org/dwc/terms/identificationRemarks
+56     http://rs.tdwg.org/dwc/terms/identificationVerificationStatus
+57                         http://rs.tdwg.org/dwc/terms/identifiedBy
+58                       http://rs.tdwg.org/dwc/terms/identifiedByID
+59                           http://rs.tdwg.org/dwc/terms/typeStatus
+60               http://rs.tdwg.org/dwc/terms/verbatimIdentification
+61                            http://rs.tdwg.org/dwc/terms/continent
+62                  http://rs.tdwg.org/dwc/terms/coordinatePrecision
+63        http://rs.tdwg.org/dwc/terms/coordinateUncertaintyInMeters
+64                              http://rs.tdwg.org/dwc/terms/country
+65                          http://rs.tdwg.org/dwc/terms/countryCode
+66                               http://rs.tdwg.org/dwc/terms/county
+67                      http://rs.tdwg.org/dwc/terms/decimalLatitude
+68                     http://rs.tdwg.org/dwc/terms/decimalLongitude
+69                         http://rs.tdwg.org/dwc/terms/footprintSRS
+70                  http://rs.tdwg.org/dwc/terms/footprintSpatialFit
+71                         http://rs.tdwg.org/dwc/terms/footprintWKT
+72                        http://rs.tdwg.org/dwc/terms/geodeticDatum
+73                 http://rs.tdwg.org/dwc/terms/georeferenceProtocol
+74                  http://rs.tdwg.org/dwc/terms/georeferenceRemarks
+75                  http://rs.tdwg.org/dwc/terms/georeferenceSources
+76                      http://rs.tdwg.org/dwc/terms/georeferencedBy
+77                    http://rs.tdwg.org/dwc/terms/georeferencedDate
+78                      http://rs.tdwg.org/dwc/terms/higherGeography
+79                    http://rs.tdwg.org/dwc/terms/higherGeographyID
+80                               http://rs.tdwg.org/dwc/terms/island
+81                          http://rs.tdwg.org/dwc/terms/islandGroup
+82                             http://rs.tdwg.org/dwc/terms/locality
+83                  http://rs.tdwg.org/dwc/terms/locationAccordingTo
+84                           http://rs.tdwg.org/dwc/terms/locationID
+85                      http://rs.tdwg.org/dwc/terms/locationRemarks
+86                 http://rs.tdwg.org/dwc/terms/maximumDepthInMeters
+87  http://rs.tdwg.org/dwc/terms/maximumDistanceAboveSurfaceInMeters
+88             http://rs.tdwg.org/dwc/terms/maximumElevationInMeters
+89                 http://rs.tdwg.org/dwc/terms/minimumDepthInMeters
+90  http://rs.tdwg.org/dwc/terms/minimumDistanceAboveSurfaceInMeters
+91             http://rs.tdwg.org/dwc/terms/minimumElevationInMeters
+92                         http://rs.tdwg.org/dwc/terms/municipality
+93                http://rs.tdwg.org/dwc/terms/pointRadiusSpatialFit
+94                        http://rs.tdwg.org/dwc/terms/stateProvince
+95             http://rs.tdwg.org/dwc/terms/verbatimCoordinateSystem
+96                  http://rs.tdwg.org/dwc/terms/verbatimCoordinates
+97                        http://rs.tdwg.org/dwc/terms/verbatimDepth
+98                    http://rs.tdwg.org/dwc/terms/verbatimElevation
+99                     http://rs.tdwg.org/dwc/terms/verbatimLatitude
+100                    http://rs.tdwg.org/dwc/terms/verbatimLocality
+101                   http://rs.tdwg.org/dwc/terms/verbatimLongitude
+102                         http://rs.tdwg.org/dwc/terms/verbatimSRS
+103                       http://rs.tdwg.org/dwc/terms/verticalDatum
+104                           http://rs.tdwg.org/dwc/terms/waterBody
+105                 http://rs.tdwg.org/dwc/terms/associatedSequences
+106                         http://rs.tdwg.org/dwc/terms/disposition
+107                    http://rs.tdwg.org/dwc/terms/materialEntityID
+108               http://rs.tdwg.org/dwc/terms/materialEntityRemarks
+109                        http://rs.tdwg.org/dwc/terms/preparations
+110                       http://rs.tdwg.org/dwc/terms/verbatimLabel
+111                    http://rs.tdwg.org/dwc/terms/materialSampleID
+112                     http://rs.tdwg.org/dwc/terms/measurementType
+113                     http://rs.tdwg.org/dwc/terms/associatedMedia
+114               http://rs.tdwg.org/dwc/terms/associatedOccurrences
+115                http://rs.tdwg.org/dwc/terms/associatedReferences
+116                      http://rs.tdwg.org/dwc/terms/associatedTaxa
+117                            http://rs.tdwg.org/dwc/terms/behavior
+118                               http://rs.tdwg.org/dwc/terms/caste
+119                       http://rs.tdwg.org/dwc/terms/catalogNumber
+120               http://rs.tdwg.org/dwc/terms/degreeOfEstablishment
+121                  http://rs.tdwg.org/dwc/terms/establishmentMeans
+122      http://rs.tdwg.org/dwc/terms/georeferenceVerificationStatus
+123                     http://rs.tdwg.org/dwc/terms/individualCount
+124                           http://rs.tdwg.org/dwc/terms/lifeStage
+125                        http://rs.tdwg.org/dwc/terms/occurrenceID
+126                   http://rs.tdwg.org/dwc/terms/occurrenceRemarks
+127                    http://rs.tdwg.org/dwc/terms/occurrenceStatus
+128                    http://rs.tdwg.org/dwc/terms/organismQuantity
+129                http://rs.tdwg.org/dwc/terms/organismQuantityType
+130                 http://rs.tdwg.org/dwc/terms/otherCatalogNumbers
+131                             http://rs.tdwg.org/dwc/terms/pathway
+132                        http://rs.tdwg.org/dwc/terms/recordNumber
+133                          http://rs.tdwg.org/dwc/terms/recordedBy
+134                        http://rs.tdwg.org/dwc/terms/recordedByID
+135               http://rs.tdwg.org/dwc/terms/reproductiveCondition
+136                                 http://rs.tdwg.org/dwc/terms/sex
+137                            http://rs.tdwg.org/dwc/terms/vitality
+138                 http://rs.tdwg.org/dwc/terms/associatedOrganisms
+139                          http://rs.tdwg.org/dwc/terms/organismID
+140                        http://rs.tdwg.org/dwc/terms/organismName
+141                     http://rs.tdwg.org/dwc/terms/organismRemarks
+142                       http://rs.tdwg.org/dwc/terms/organismScope
+143             http://rs.tdwg.org/dwc/terms/previousIdentifications
+144                       http://rs.tdwg.org/dwc/terms/basisOfRecord
+145                      http://rs.tdwg.org/dwc/terms/collectionCode
+146                        http://rs.tdwg.org/dwc/terms/collectionID
+147                 http://rs.tdwg.org/dwc/terms/dataGeneralizations
+148                           http://rs.tdwg.org/dwc/terms/datasetID
+149                         http://rs.tdwg.org/dwc/terms/datasetName
+150                   http://rs.tdwg.org/dwc/terms/dynamicProperties
+151                 http://rs.tdwg.org/dwc/terms/informationWithheld
+152                     http://rs.tdwg.org/dwc/terms/institutionCode
+153                       http://rs.tdwg.org/dwc/terms/institutionID
+154                http://rs.tdwg.org/dwc/terms/ownerInstitutionCode
+155                   http://rs.tdwg.org/dwc/terms/acceptedNameUsage
+156                 http://rs.tdwg.org/dwc/terms/acceptedNameUsageID
+157                               http://rs.tdwg.org/dwc/terms/class
+158                     http://rs.tdwg.org/dwc/terms/cultivarEpithet
+159                              http://rs.tdwg.org/dwc/terms/family
+160                         http://rs.tdwg.org/dwc/terms/genericName
+161                               http://rs.tdwg.org/dwc/terms/genus
+162                http://rs.tdwg.org/dwc/terms/higherClassification
+163                 http://rs.tdwg.org/dwc/terms/infragenericEpithet
+164                http://rs.tdwg.org/dwc/terms/infraspecificEpithet
+165                             http://rs.tdwg.org/dwc/terms/kingdom
+166                     http://rs.tdwg.org/dwc/terms/nameAccordingTo
+167                   http://rs.tdwg.org/dwc/terms/nameAccordingToID
+168                     http://rs.tdwg.org/dwc/terms/namePublishedIn
+169                   http://rs.tdwg.org/dwc/terms/namePublishedInID
+170                 http://rs.tdwg.org/dwc/terms/namePublishedInYear
+171                   http://rs.tdwg.org/dwc/terms/nomenclaturalCode
+172                 http://rs.tdwg.org/dwc/terms/nomenclaturalStatus
+173                               http://rs.tdwg.org/dwc/terms/order
+174                   http://rs.tdwg.org/dwc/terms/originalNameUsage
+175                 http://rs.tdwg.org/dwc/terms/originalNameUsageID
+176                     http://rs.tdwg.org/dwc/terms/parentNameUsage
+177                   http://rs.tdwg.org/dwc/terms/parentNameUsageID
+178                              http://rs.tdwg.org/dwc/terms/phylum
+179                      http://rs.tdwg.org/dwc/terms/scientificName
+180            http://rs.tdwg.org/dwc/terms/scientificNameAuthorship
+181                    http://rs.tdwg.org/dwc/terms/scientificNameID
+182                     http://rs.tdwg.org/dwc/terms/specificEpithet
+183                           http://rs.tdwg.org/dwc/terms/subfamily
+184                            http://rs.tdwg.org/dwc/terms/subgenus
+185                            http://rs.tdwg.org/dwc/terms/subtribe
+186                         http://rs.tdwg.org/dwc/terms/superfamily
+187                      http://rs.tdwg.org/dwc/terms/taxonConceptID
+188                             http://rs.tdwg.org/dwc/terms/taxonID
+189                           http://rs.tdwg.org/dwc/terms/taxonRank
+190                        http://rs.tdwg.org/dwc/terms/taxonRemarks
+191                     http://rs.tdwg.org/dwc/terms/taxonomicStatus
+192                               http://rs.tdwg.org/dwc/terms/tribe
+193                   http://rs.tdwg.org/dwc/terms/verbatimTaxonRank
+194                      http://rs.tdwg.org/dwc/terms/vernacularName
+195                      http://rs.gbif.org/terms/gadm/3.0/level0Gid
+196                     http://rs.gbif.org/terms/gadm/3.0/level0Name
+197                      http://rs.gbif.org/terms/gadm/3.0/level1Gid
+198                     http://rs.gbif.org/terms/gadm/3.0/level1Name
+199                      http://rs.gbif.org/terms/gadm/3.0/level2Gid
+200                     http://rs.gbif.org/terms/gadm/3.0/level2Name
+201                      http://rs.gbif.org/terms/gadm/3.0/level3Gid
+202                     http://rs.gbif.org/terms/gadm/3.0/level3Name
+203                         http://rs.gbif.org/terms/1.0/lastCrawled
+204                          http://rs.gbif.org/terms/1.0/lastParsed
+205                            http://rs.gbif.org/terms/1.0/protocol
+206                          http://rs.gbif.org/terms/1.0/datasetKey
+207                   http://rs.gbif.org/terms/1.0/publishingCountry
+208                       http://rs.gbif.org/terms/1.0/dnaSequenceID
+209                        http://rs.gbif.org/terms/1.0/typifiedName
+210                               http://rs.gbif.org/terms/1.0/depth
+211                       http://rs.gbif.org/terms/1.0/depthAccuracy
+212        http://rs.gbif.org/terms/1.0/distanceFromCentroidInMeters
+213                           http://rs.gbif.org/terms/1.0/elevation
+214                   http://rs.gbif.org/terms/1.0/elevationAccuracy
+215                          http://rs.gbif.org/terms/1.0/gbifRegion
+216               http://rs.gbif.org/terms/1.0/publishedByGbifRegion
+217            http://rs.gbif.org/terms/1.0/relativeOrganismQuantity
+218                     http://rs.gbif.org/terms/1.0/biostratigraphy
+219                              http://rs.gbif.org/terms/1.0/gbifID
+220                      http://rs.gbif.org/terms/1.0/geologicalTime
+221                       http://rs.gbif.org/terms/1.0/hasCoordinate
+222                 http://rs.gbif.org/terms/1.0/hasGeospatialIssues
+223                         http://rs.gbif.org/terms/1.0/isSequenced
+224                               http://rs.gbif.org/terms/1.0/issue
+225                     http://rs.gbif.org/terms/1.0/lastInterpreted
+226                   http://rs.gbif.org/terms/1.0/lithostratigraphy
+227                           http://rs.gbif.org/terms/1.0/mediaType
+228                   http://rs.gbif.org/terms/1.0/nonTaxonomicIssue
+229                         http://rs.gbif.org/terms/1.0/repatriated
+230                      http://rs.gbif.org/terms/1.0/taxonomicIssue
+231                          http://rs.gbif.org/terms/1.0/isInvasive
+232              http://rs.gbif.org/terms/1.0/acceptedScientificName
+233                    http://rs.gbif.org/terms/1.0/acceptedTaxonKey
+234                        http://rs.gbif.org/terms/1.0/checklistKey
+235                            http://rs.gbif.org/terms/1.0/classKey
+236                           http://rs.gbif.org/terms/1.0/familyKey
+237                            http://rs.gbif.org/terms/1.0/genusKey
+238                          http://rs.gbif.org/terms/1.0/kingdomKey
+239                            http://rs.gbif.org/terms/1.0/orderKey
+240                           http://rs.gbif.org/terms/1.0/phylumKey
+241                             http://rs.gbif.org/terms/1.0/species
+242                          http://rs.gbif.org/terms/1.0/speciesKey
+243                        http://rs.gbif.org/terms/1.0/subfamilyKey
+244                         http://rs.gbif.org/terms/1.0/subgenusKey
+245                         http://rs.gbif.org/terms/1.0/subtribeKey
+246                      http://rs.gbif.org/terms/1.0/superfamilyKey
+247                            http://rs.gbif.org/terms/1.0/taxonKey
+248                            http://rs.gbif.org/terms/1.0/tribeKey
+249              http://rs.gbif.org/terms/1.0/verbatimScientificName
+250                        http://iucn.org/terms/iucnRedListCategory
+251                 http://rs.iobis.org/obis/terms/measurementTypeID
+    gbif_source        gbif_group gbif
+1        DcTerm              &lt;NA&gt; TRUE
+2        DcTerm              &lt;NA&gt; TRUE
+3        DcTerm              &lt;NA&gt; TRUE
+4        DcTerm              &lt;NA&gt; TRUE
+5        DcTerm              &lt;NA&gt; TRUE
+6        DcTerm              &lt;NA&gt; TRUE
+7        DcTerm              &lt;NA&gt; TRUE
+8        DcTerm              &lt;NA&gt; TRUE
+9        DcTerm              &lt;NA&gt; TRUE
+10      DwcTerm             Event TRUE
+11      DwcTerm             Event TRUE
+12      DwcTerm             Event TRUE
+13      DwcTerm             Event TRUE
+14      DwcTerm             Event TRUE
+15      DwcTerm             Event TRUE
+16      DwcTerm             Event TRUE
+17      DwcTerm             Event TRUE
+18      DwcTerm             Event TRUE
+19      DwcTerm             Event TRUE
+20      DwcTerm             Event TRUE
+21      DwcTerm             Event TRUE
+22      DwcTerm             Event TRUE
+23      DwcTerm             Event TRUE
+24      DwcTerm             Event TRUE
+25      DwcTerm             Event TRUE
+26      DwcTerm             Event TRUE
+27      DwcTerm             Event TRUE
+28      DwcTerm             Event TRUE
+29      DwcTerm             Event TRUE
+30      DwcTerm             Event TRUE
+31      DwcTerm             Event TRUE
+32      DwcTerm             Event TRUE
+33      DwcTerm GeologicalContext TRUE
+34      DwcTerm GeologicalContext TRUE
+35      DwcTerm GeologicalContext TRUE
+36      DwcTerm GeologicalContext TRUE
+37      DwcTerm GeologicalContext TRUE
+38      DwcTerm GeologicalContext TRUE
+39      DwcTerm GeologicalContext TRUE
+40      DwcTerm GeologicalContext TRUE
+41      DwcTerm GeologicalContext TRUE
+42      DwcTerm GeologicalContext TRUE
+43      DwcTerm GeologicalContext TRUE
+44      DwcTerm GeologicalContext TRUE
+45      DwcTerm GeologicalContext TRUE
+46      DwcTerm GeologicalContext TRUE
+47      DwcTerm GeologicalContext TRUE
+48      DwcTerm GeologicalContext TRUE
+49      DwcTerm GeologicalContext TRUE
+50      DwcTerm GeologicalContext TRUE
+51      DwcTerm    Identification TRUE
+52      DwcTerm    Identification TRUE
+53      DwcTerm    Identification TRUE
+54      DwcTerm    Identification TRUE
+55      DwcTerm    Identification TRUE
+56      DwcTerm    Identification TRUE
+57      DwcTerm    Identification TRUE
+58      DwcTerm    Identification TRUE
+59      DwcTerm    Identification TRUE
+60      DwcTerm    Identification TRUE
+61      DwcTerm          Location TRUE
+62      DwcTerm          Location TRUE
+63      DwcTerm          Location TRUE
+64      DwcTerm          Location TRUE
+65      DwcTerm          Location TRUE
+66      DwcTerm          Location TRUE
+67      DwcTerm          Location TRUE
+68      DwcTerm          Location TRUE
+69      DwcTerm          Location TRUE
+70      DwcTerm          Location TRUE
+71      DwcTerm          Location TRUE
+72      DwcTerm          Location TRUE
+73      DwcTerm          Location TRUE
+74      DwcTerm          Location TRUE
+75      DwcTerm          Location TRUE
+76      DwcTerm          Location TRUE
+77      DwcTerm          Location TRUE
+78      DwcTerm          Location TRUE
+79      DwcTerm          Location TRUE
+80      DwcTerm          Location TRUE
+81      DwcTerm          Location TRUE
+82      DwcTerm          Location TRUE
+83      DwcTerm          Location TRUE
+84      DwcTerm          Location TRUE
+85      DwcTerm          Location TRUE
+86      DwcTerm          Location TRUE
+87      DwcTerm          Location TRUE
+88      DwcTerm          Location TRUE
+89      DwcTerm          Location TRUE
+90      DwcTerm          Location TRUE
+91      DwcTerm          Location TRUE
+92      DwcTerm          Location TRUE
+93      DwcTerm          Location TRUE
+94      DwcTerm          Location TRUE
+95      DwcTerm          Location TRUE
+96      DwcTerm          Location TRUE
+97      DwcTerm          Location TRUE
+98      DwcTerm          Location TRUE
+99      DwcTerm          Location TRUE
+100     DwcTerm          Location TRUE
+101     DwcTerm          Location TRUE
+102     DwcTerm          Location TRUE
+103     DwcTerm          Location TRUE
+104     DwcTerm          Location TRUE
+105     DwcTerm    MaterialEntity TRUE
+106     DwcTerm    MaterialEntity TRUE
+107     DwcTerm    MaterialEntity TRUE
+108     DwcTerm    MaterialEntity TRUE
+109     DwcTerm    MaterialEntity TRUE
+110     DwcTerm    MaterialEntity TRUE
+111     DwcTerm    MaterialSample TRUE
+112     DwcTerm MeasurementOrFact TRUE
+113     DwcTerm        Occurrence TRUE
+114     DwcTerm        Occurrence TRUE
+115     DwcTerm        Occurrence TRUE
+116     DwcTerm        Occurrence TRUE
+117     DwcTerm        Occurrence TRUE
+118     DwcTerm        Occurrence TRUE
+119     DwcTerm        Occurrence TRUE
+120     DwcTerm        Occurrence TRUE
+121     DwcTerm        Occurrence TRUE
+122     DwcTerm        Occurrence TRUE
+123     DwcTerm        Occurrence TRUE
+124     DwcTerm        Occurrence TRUE
+125     DwcTerm        Occurrence TRUE
+126     DwcTerm        Occurrence TRUE
+127     DwcTerm        Occurrence TRUE
+128     DwcTerm        Occurrence TRUE
+129     DwcTerm        Occurrence TRUE
+130     DwcTerm        Occurrence TRUE
+131     DwcTerm        Occurrence TRUE
+132     DwcTerm        Occurrence TRUE
+133     DwcTerm        Occurrence TRUE
+134     DwcTerm        Occurrence TRUE
+135     DwcTerm        Occurrence TRUE
+136     DwcTerm        Occurrence TRUE
+137     DwcTerm        Occurrence TRUE
+138     DwcTerm          Organism TRUE
+139     DwcTerm          Organism TRUE
+140     DwcTerm          Organism TRUE
+141     DwcTerm          Organism TRUE
+142     DwcTerm          Organism TRUE
+143     DwcTerm          Organism TRUE
+144     DwcTerm            Record TRUE
+145     DwcTerm            Record TRUE
+146     DwcTerm            Record TRUE
+147     DwcTerm            Record TRUE
+148     DwcTerm            Record TRUE
+149     DwcTerm            Record TRUE
+150     DwcTerm            Record TRUE
+151     DwcTerm            Record TRUE
+152     DwcTerm            Record TRUE
+153     DwcTerm            Record TRUE
+154     DwcTerm            Record TRUE
+155     DwcTerm             Taxon TRUE
+156     DwcTerm             Taxon TRUE
+157     DwcTerm             Taxon TRUE
+158     DwcTerm             Taxon TRUE
+159     DwcTerm             Taxon TRUE
+160     DwcTerm             Taxon TRUE
+161     DwcTerm             Taxon TRUE
+162     DwcTerm             Taxon TRUE
+163     DwcTerm             Taxon TRUE
+164     DwcTerm             Taxon TRUE
+165     DwcTerm             Taxon TRUE
+166     DwcTerm             Taxon TRUE
+167     DwcTerm             Taxon TRUE
+168     DwcTerm             Taxon TRUE
+169     DwcTerm             Taxon TRUE
+170     DwcTerm             Taxon TRUE
+171     DwcTerm             Taxon TRUE
+172     DwcTerm             Taxon TRUE
+173     DwcTerm             Taxon TRUE
+174     DwcTerm             Taxon TRUE
+175     DwcTerm             Taxon TRUE
+176     DwcTerm             Taxon TRUE
+177     DwcTerm             Taxon TRUE
+178     DwcTerm             Taxon TRUE
+179     DwcTerm             Taxon TRUE
+180     DwcTerm             Taxon TRUE
+181     DwcTerm             Taxon TRUE
+182     DwcTerm             Taxon TRUE
+183     DwcTerm             Taxon TRUE
+184     DwcTerm             Taxon TRUE
+185     DwcTerm             Taxon TRUE
+186     DwcTerm             Taxon TRUE
+187     DwcTerm             Taxon TRUE
+188     DwcTerm             Taxon TRUE
+189     DwcTerm             Taxon TRUE
+190     DwcTerm             Taxon TRUE
+191     DwcTerm             Taxon TRUE
+192     DwcTerm             Taxon TRUE
+193     DwcTerm             Taxon TRUE
+194     DwcTerm             Taxon TRUE
+195    GadmTerm              &lt;NA&gt; TRUE
+196    GadmTerm              &lt;NA&gt; TRUE
+197    GadmTerm              &lt;NA&gt; TRUE
+198    GadmTerm              &lt;NA&gt; TRUE
+199    GadmTerm              &lt;NA&gt; TRUE
+200    GadmTerm              &lt;NA&gt; TRUE
+201    GadmTerm              &lt;NA&gt; TRUE
+202    GadmTerm              &lt;NA&gt; TRUE
+203    GbifTerm          Crawling TRUE
+204    GbifTerm          Crawling TRUE
+205    GbifTerm          Crawling TRUE
+206    GbifTerm           Dataset TRUE
+207    GbifTerm           Dataset TRUE
+208    GbifTerm    DnaDerivedData TRUE
+209    GbifTerm    Identification TRUE
+210    GbifTerm          Location TRUE
+211    GbifTerm          Location TRUE
+212    GbifTerm          Location TRUE
+213    GbifTerm          Location TRUE
+214    GbifTerm          Location TRUE
+215    GbifTerm          Location TRUE
+216    GbifTerm          Location TRUE
+217    GbifTerm    MaterialSample TRUE
+218    GbifTerm        Occurrence TRUE
+219    GbifTerm        Occurrence TRUE
+220    GbifTerm        Occurrence TRUE
+221    GbifTerm        Occurrence TRUE
+222    GbifTerm        Occurrence TRUE
+223    GbifTerm        Occurrence TRUE
+224    GbifTerm        Occurrence TRUE
+225    GbifTerm        Occurrence TRUE
+226    GbifTerm        Occurrence TRUE
+227    GbifTerm        Occurrence TRUE
+228    GbifTerm        Occurrence TRUE
+229    GbifTerm        Occurrence TRUE
+230    GbifTerm        Occurrence TRUE
+231    GbifTerm    SpeciesProfile TRUE
+232    GbifTerm             Taxon TRUE
+233    GbifTerm             Taxon TRUE
+234    GbifTerm             Taxon TRUE
+235    GbifTerm             Taxon TRUE
+236    GbifTerm             Taxon TRUE
+237    GbifTerm             Taxon TRUE
+238    GbifTerm             Taxon TRUE
+239    GbifTerm             Taxon TRUE
+240    GbifTerm             Taxon TRUE
+241    GbifTerm             Taxon TRUE
+242    GbifTerm             Taxon TRUE
+243    GbifTerm             Taxon TRUE
+244    GbifTerm             Taxon TRUE
+245    GbifTerm             Taxon TRUE
+246    GbifTerm             Taxon TRUE
+247    GbifTerm             Taxon TRUE
+248    GbifTerm             Taxon TRUE
+249    GbifTerm             Taxon TRUE
+250    IucnTerm              &lt;NA&gt; TRUE
+251    ObisTerm              &lt;NA&gt; TRUE</code></pre>
+</div>
+</div>
+</section>
+<section id="load-tdwg-dwc-terms" class="level2">
+<h2 class="anchored" data-anchor-id="load-tdwg-dwc-terms">Load TDWG DwC Terms</h2>
+<p>In order to compare GBIF DwC terms with TDWG DwC terms, will first load the TDWG CSV.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>tdwg_terms_path <span class="ot">&lt;-</span> <span class="fu">find_rstudio_root_file</span>(<span class="st">"data"</span>, <span class="st">"processed"</span>, <span class="st">"tdwg_dwc_terms.csv"</span>)</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>tdwg_terms <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(tdwg_terms_path)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Rows: 500 Columns: 10
+── Column specification ────────────────────────────────────────────────────────
+Delimiter: ","
+chr  (9): term_name, qualified_name, identifier, definition, notes, link, cl...
+date (1): minted_on
+
+ℹ Use `spec()` to retrieve the full column specification for this data.
+ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>tdwg_terms<span class="sc">$</span>tdwg <span class="ot">=</span> <span class="cn">TRUE</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="merging-gbif-and-tdwg-term-lists" class="level2">
+<h2 class="anchored" data-anchor-id="merging-gbif-and-tdwg-term-lists">Merging GBIF and TDWG Term Lists</h2>
+<p>Use a <code>full_join()</code> to get all rows from both tdwg_terms and gbif_terms, matching on tdwg_terms.identifier = gbif_terms.qualified_name where possible.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>tdwg_gbif_terms <span class="ot">=</span> <span class="fu">full_join</span>(tdwg_terms, gbif_terms, <span class="at">by =</span> <span class="fu">c</span>(<span class="st">"identifier"</span> <span class="ot">=</span> <span class="st">"gbif_qualified_name"</span>))</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>tdwg_gbif_terms</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 561 × 15
+   term_name   qualified_name identifier definition notes link  class class_link
+   &lt;chr&gt;       &lt;chr&gt;          &lt;chr&gt;      &lt;chr&gt;      &lt;chr&gt; &lt;chr&gt; &lt;chr&gt; &lt;chr&gt;     
+ 1 type        dc:type        http://pu… The natur… Must… http… Reco… https://d…
+ 2 modified    dcterms:modif… http://pu… Date on w… Reco… http… Reco… https://d…
+ 3 language    dc:language    http://pu… A languag… Reco… http… Reco… https://d…
+ 4 basisOfRec… dwc:basisOfRe… http://rs… The speci… Reco… http… Reco… https://d…
+ 5 informatio… dwc:informati… http://rs… Additiona… This… http… Reco… https://d…
+ 6 dataGenera… dwc:dataGener… http://rs… Actions t… This… http… Reco… https://d…
+ 7 dynamicPro… dwc:dynamicPr… http://rs… A list of… Reco… http… Reco… https://d…
+ 8 feedbackURL dwc:feedbackU… http://rs… A uniform… Reco… http… Reco… https://d…
+ 9 agentID     dwc:agentID    http://rs… An identi… Reco… http… Agent https://d…
+10 agentType   dwc:agentType  http://rs… A categor… Reco… http… Agent https://d…
+# ℹ 551 more rows
+# ℹ 7 more variables: sets &lt;chr&gt;, minted_on &lt;date&gt;, tdwg &lt;lgl&gt;,
+#   gbif_simple_name &lt;chr&gt;, gbif_source &lt;chr&gt;, gbif_group &lt;chr&gt;, gbif &lt;lgl&gt;</code></pre>
+</div>
+</div>
+<p>Set the tdwg values that are NA to FALSE, and do the same for gbif.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>tdwg_gbif_terms<span class="sc">$</span>tdwg[<span class="fu">is.na</span>(tdwg_gbif_terms<span class="sc">$</span>tdwg)] <span class="ot">&lt;-</span> <span class="cn">FALSE</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>tdwg_gbif_terms<span class="sc">$</span>gbif[<span class="fu">is.na</span>(tdwg_gbif_terms<span class="sc">$</span>gbif)] <span class="ot">&lt;-</span> <span class="cn">FALSE</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Write the data frame to a CSV file.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>tdwg_gbif_terms_path <span class="ot">&lt;-</span> <span class="fu">find_rstudio_root_file</span>(<span class="st">"data"</span>, <span class="st">"processed"</span>, <span class="st">"tdwg_gbif_dwc_terms.csv"</span>)</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="fu">write_csv</span>(tdwg_gbif_terms, tdwg_gbif_terms_path)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>List the terms present in GBIF that are not in TDWG.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>tdwg_gbif_terms <span class="sc">|&gt;</span> <span class="fu">filter</span>(tdwg <span class="sc">==</span> <span class="cn">FALSE</span>, gbif <span class="sc">==</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span> <span class="fu">select</span>(gbif_simple_name, gbif_group)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 61 × 2
+   gbif_simple_name   gbif_group    
+   &lt;chr&gt;              &lt;chr&gt;         
+ 1 publisher          &lt;NA&gt;          
+ 2 type               &lt;NA&gt;          
+ 3 fundingAttribution Event         
+ 4 materialSampleID   MaterialSample
+ 5 level0Gid          &lt;NA&gt;          
+ 6 level0Name         &lt;NA&gt;          
+ 7 level1Gid          &lt;NA&gt;          
+ 8 level1Name         &lt;NA&gt;          
+ 9 level2Gid          &lt;NA&gt;          
+10 level2Name         &lt;NA&gt;          
+# ℹ 51 more rows</code></pre>
+</div>
+</div>
+<p>List the terms present in TDWG that are not in GBIF.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>tdwg_gbif_terms <span class="sc">|&gt;</span> <span class="fu">filter</span>(tdwg <span class="sc">==</span> <span class="cn">TRUE</span>, gbif <span class="sc">==</span> <span class="cn">FALSE</span>) <span class="sc">|&gt;</span> <span class="fu">select</span>(term_name, identifier, class)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 310 × 3
+   term_name             identifier                                        class
+   &lt;chr&gt;                 &lt;chr&gt;                                             &lt;chr&gt;
+ 1 type                  http://purl.org/dc/elements/1.1/type              Reco…
+ 2 language              http://purl.org/dc/elements/1.1/language          Reco…
+ 3 feedbackURL           http://rs.tdwg.org/dwc/terms/feedbackURL          Reco…
+ 4 agentID               http://rs.tdwg.org/dwc/terms/agentID              Agent
+ 5 agentType             http://rs.tdwg.org/dwc/terms/agentType            Agent
+ 6 agentRoleOrder        http://rs.tdwg.org/dwc/terms/agentRoleOrder       Agent
+ 7 agentRemarks          http://rs.tdwg.org/dwc/terms/agentRemarks         Agent
+ 8 assertionID           http://rs.tdwg.org/dwc/terms/assertionID          Asse…
+ 9 assertionType         http://rs.tdwg.org/dwc/terms/assertionType        Asse…
+10 verbatimAssertionType http://rs.tdwg.org/dwc/terms/verbatimAssertionTy… Asse…
+# ℹ 300 more rows</code></pre>
+</div>
+</div>
+<p>List the terms present in both TDWG and GBIF.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>tdwg_gbif_terms <span class="sc">|&gt;</span> <span class="fu">filter</span>(tdwg <span class="sc">==</span> <span class="cn">TRUE</span>, gbif <span class="sc">==</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span> <span class="fu">select</span>(term_name, identifier, class)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 190 × 3
+   term_name             identifier                                       class 
+   &lt;chr&gt;                 &lt;chr&gt;                                            &lt;chr&gt; 
+ 1 modified              http://purl.org/dc/terms/modified                Recor…
+ 2 basisOfRecord         http://rs.tdwg.org/dwc/terms/basisOfRecord       Recor…
+ 3 informationWithheld   http://rs.tdwg.org/dwc/terms/informationWithheld Recor…
+ 4 dataGeneralizations   http://rs.tdwg.org/dwc/terms/dataGeneralizations Recor…
+ 5 dynamicProperties     http://rs.tdwg.org/dwc/terms/dynamicProperties   Recor…
+ 6 bibliographicCitation http://purl.org/dc/terms/bibliographicCitation   Bibli…
+ 7 eventID               http://rs.tdwg.org/dwc/terms/eventID             Event 
+ 8 parentEventID         http://rs.tdwg.org/dwc/terms/parentEventID       Event 
+ 9 eventType             http://rs.tdwg.org/dwc/terms/eventType           Event 
+10 fieldNumber           http://rs.tdwg.org/dwc/terms/fieldNumber         Event 
+# ℹ 180 more rows</code></pre>
+</div>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
