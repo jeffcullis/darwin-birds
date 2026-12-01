@@ -81,3 +81,11 @@ source(find_root_file("functions", "dwc_minted_on.R", criterion = is_rstudio_pro
 tdwg_terms <- add_dwc_minted_on(tdwg_terms, term_versions_df)
 head(tdwg_terms)
 ```
+
+Write the updated `tdwg_terms` dataframe to a CSV file.
+
+```{r}
+tdwg_terms_path <- find_rstudio_root_file("data", "processed", "tdwg_dwc_terms.csv")
+write_csv(tdwg_terms, tdwg_terms_path)
+```
+
