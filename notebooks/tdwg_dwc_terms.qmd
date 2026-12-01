@@ -7,6 +7,7 @@ format: html
 #| message: false
 #| warning: false
 library(readr)
+library(dplyr)
 library(curl)
 library(rprojroot)
 ```
@@ -56,10 +57,48 @@ A few notes about the DwC QRG page:
 Next, the following script will pull all of the ac, chrono, dc, ... term list CSV files from the TDWG DwC GitHub repo into the `data/external/tdwg/` subfolder, and the subsequent function will add the set info to the `tdwg_terms` dataframe.
 
 ```{r}
-source(find_root_file("scripts", "data_processing", "download_dwc_term_sets.R", criterion = is_rstudio_project))
-source(find_root_file("functions", "dwc_term_sets.R", criterion = is_rstudio_project))
+source(find_rstudio_root_file("scripts", "data_processing", "download_dwc_term_sets.R"))
+source(find_rstudio_root_file("functions", "dwc_term_sets.R"))
 tdwg_terms <- add_dwc_term_sets(tdwg_terms)
 head(tdwg_terms)
+```
+
+## Check for duplicated terms
+
+Summarize information about duplicates, based on the classes the term is a member of
+
+```{r}
+tdwg_dupes <- tdwg_terms |> group_by(term_name) |> filter(n() > 1) |> summarize(copies = n(), classes = paste(sort(unique(class)), collapse = ", "))
+tdwg_dupes
+```
+
+Throw an error if the 'copies' column does not always have a value of 2:
+
+```{r}
+stopifnot(all(tdwg_dupes$copies == 2))
+```
+
+Nearly all of the duplicated terms have one term definition for the standard version, and an additional definition for the UseWithIRI version. An exception is the absentTaxa term, but this is part of eco as well as ecoiri sets. A few other duplicates to note:
+
+| qualified_name         | qualified_name_iri     | class_iri          |
+|------------------------|------------------------|--------------------|
+| dwc:behavior           | dwciri:behavior        | UseWithIRI         |
+| dc:language            | dcterms:language       | UseWithIRI         |
+| eco:absentTaxa         | ecoiri:absentTaxa      | MachineObservation |
+| dwc:protocolReferences | eco:protocolReferences | Survey             |
+
+It's not clear yet whether we will plan to make use of the IRI terms. It seems they may have advantages when dealing with automated tools. More information about IRI can be found in the [Darwin Core RDF Guide](https://dwc.tdwg.org/rdf/).
+
+Towards simplifying this term list somewhat, we will next run a function that will merge the duplicated terms, and add extra columns for the IRI version in the case where there is duplication: qualified_name_iri, identifier_iri, link_iri, class_iri, class_link_iri, sets_iri. In the case where the duplicated
+
+```{r}
+source(find_rstudio_root_file("functions", "dwc_iri_terms.R"))
+tdwg_terms <- merge_dwc_iri_terms(tdwg_terms)
+head(tdwg_terms)
+```
+
+```{r}
+nrow(tdwg_terms)
 ```
 
 ## Term Versions CSV
@@ -85,7 +124,6 @@ head(tdwg_terms)
 Write the updated `tdwg_terms` dataframe to a CSV file.
 
 ```{r}
-tdwg_terms_path <- find_rstudio_root_file("data", "processed", "tdwg_dwc_terms.csv")
+tdwg_terms_path <- find_rstudio_root_file("data", "interim", "tdwg_dwc_terms.csv")
 write_csv(tdwg_terms, tdwg_terms_path)
 ```
-

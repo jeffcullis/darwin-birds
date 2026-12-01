@@ -1,5 +1,23 @@
 ---
-title: "gbif_dwc_terms"
+title: "GBIF Darwin Core Terms"
 format: html
 ---
+
+Note: It is assumed that the [TDWG terms notebook](tdwg_dwc_terms.qmd) has already been run, so that the `data/interim/
+
+From the [GBIF technical documentation](https://techdocs.gbif.org/en/openapi/):
+
+> Most of the GBIF API is currently at version 1
+
+The terms json can be accessed at:
+https://api.gbif.org/v1/occurrence/term
+
+Run a function to download the GBIF terms JSON and save it to `data/external/gbif_dwc_terms.csv`.
+
+```{r}
+source(rprojroot::find_root_file("functions", "gbif_dwc_terms.R",
+  criterion = rprojroot::is_rstudio_project))
+gbif_terms <- get_gbif_dwc_terms() # fetch + write CSV
+# gbif_terms <- get_gbif_dwc_terms(out_file = NULL)  # data frame only
+```
 
