@@ -6,6 +6,7 @@ project:
     - tdwg_dwc_terms.qmd
     - gbif_dwc_terms.qmd
     - bmde_dwc_comparison.qmd
+    - index.qmd
 
 website:
   title: "Darwin Core and BMDE"
