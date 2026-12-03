@@ -234,6 +234,7 @@ acceptedScientificName,http://rs.gbif.org/terms/1.0/acceptedScientificName,GbifT
 acceptedTaxonKey,http://rs.gbif.org/terms/1.0/acceptedTaxonKey,GbifTerm,Taxon
 checklistKey,http://rs.gbif.org/terms/1.0/checklistKey,GbifTerm,Taxon
 classKey,http://rs.gbif.org/terms/1.0/classKey,GbifTerm,Taxon
+environments,http://rs.gbif.org/terms/1.0/environments,GbifTerm,Taxon
 familyKey,http://rs.gbif.org/terms/1.0/familyKey,GbifTerm,Taxon
 genusKey,http://rs.gbif.org/terms/1.0/genusKey,GbifTerm,Taxon
 kingdomKey,http://rs.gbif.org/terms/1.0/kingdomKey,GbifTerm,Taxon

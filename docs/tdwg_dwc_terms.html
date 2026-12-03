@@ -104,6 +104,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     "search-label": "Search"
   }
 }</script>
+<link href="site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
+<script src="site_libs/pagedtable-1.1/js/pagedtable.js"></script>
 
 
 </head>
@@ -190,51 +192,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <pre><code>Wrote 500 terms in 27 classes -&gt; /home/jcullis/projects/darwin-birds/data/external/tdwg/dwc_quick_reference_terms.csv</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(tdwg_terms)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>            term_name          qualified_name
-1                type                 dc:type
-2            modified        dcterms:modified
-3            language             dc:language
-4       basisOfRecord       dwc:basisOfRecord
-5 informationWithheld dwc:informationWithheld
-6 dataGeneralizations dwc:dataGeneralizations
-                                        identifier
-1             http://purl.org/dc/elements/1.1/type
-2                http://purl.org/dc/terms/modified
-3         http://purl.org/dc/elements/1.1/language
-4       http://rs.tdwg.org/dwc/terms/basisOfRecord
-5 http://rs.tdwg.org/dwc/terms/informationWithheld
-6 http://rs.tdwg.org/dwc/terms/dataGeneralizations
-                                                                                                                                                                definition
-1                                                                                                                                     The nature or genre of the resource.
-2                                                                                                                                  Date on which the resource was changed.
-3                                                                                                                                              A language of the resource.
-4                                                                                                                                  The specific nature of the data record.
-5      Additional information that exists about a resource, but that is not shared publicly. Suggests that alternative data of higher quality may be available on request.
-6 Actions taken to make the shared data less specific or complete than in its original form. Suggests that alternative data of higher quality may be available on request.
-                                                                                                                                                                                                                           notes
-1                                                                         Must be populated with a value from the DCMI type vocabulary (https://www.dublincore.org/specifications/dublin-core/dcmi-type-vocabulary/2010-10-11/).
-2                                                                                                                                                   Recommended best practice is to use a date that conforms to ISO 8601-1:2019.
-3 Recommended best practice is to use a controlled vocabulary such as RFC 5646. This term has an equivalent in the dcterms: namespace that allows only an IRI as a value, whereas this term allows for any string literal value.
-4                                                                                      Recommended best practice is to use a controlled vocabulary such as the set of local names of the identifiers for classes in Darwin Core.
-5                                                                                This term has an equivalent in the dwciri: namespace that allows only an IRI as a value, whereas this term allows for any string literal value.
-6                                                                                This term has an equivalent in the dwciri: namespace that allows only an IRI as a value, whereas this term allows for any string literal value.
-                                                 link        class
-1                 https://dwc.tdwg.org/terms/#dc:type Record-level
-2        https://dwc.tdwg.org/terms/#dcterms:modified Record-level
-3             https://dwc.tdwg.org/terms/#dc:language Record-level
-4       https://dwc.tdwg.org/terms/#dwc:basisOfRecord Record-level
-5 https://dwc.tdwg.org/terms/#dwc:informationWithheld Record-level
-6 https://dwc.tdwg.org/terms/#dwc:dataGeneralizations Record-level
-                                class_link
-1 https://dwc.tdwg.org/terms/#record-level
-2 https://dwc.tdwg.org/terms/#record-level
-3 https://dwc.tdwg.org/terms/#record-level
-4 https://dwc.tdwg.org/terms/#record-level
-5 https://dwc.tdwg.org/terms/#record-level
-6 https://dwc.tdwg.org/terms/#record-level</code></pre>
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":[""],"name":["_rn_"],"type":[""],"align":["left"]},{"label":["term_name"],"name":[1],"type":["chr"],"align":["left"]},{"label":["qualified_name"],"name":[2],"type":["chr"],"align":["left"]},{"label":["identifier"],"name":[3],"type":["chr"],"align":["left"]},{"label":["definition"],"name":[4],"type":["chr"],"align":["left"]},{"label":["notes"],"name":[5],"type":["chr"],"align":["left"]},{"label":["link"],"name":[6],"type":["chr"],"align":["left"]},{"label":["class"],"name":[7],"type":["chr"],"align":["left"]},{"label":["class_link"],"name":[8],"type":["chr"],"align":["left"]}],"data":[{"1":"type","2":"dc:type","3":"http://purl.org/dc/elements/1.1/type","4":"The nature or genre of the resource.","5":"Must be populated with a value from the DCMI type vocabulary (https://www.dublincore.org/specifications/dublin-core/dcmi-type-vocabulary/2010-10-11/).","6":"https://dwc.tdwg.org/terms/#dc:type","7":"Record-level","8":"https://dwc.tdwg.org/terms/#record-level","_rn_":"1"},{"1":"modified","2":"dcterms:modified","3":"http://purl.org/dc/terms/modified","4":"Date on which the resource was changed.","5":"Recommended best practice is to use a date that conforms to ISO 8601-1:2019.","6":"https://dwc.tdwg.org/terms/#dcterms:modified","7":"Record-level","8":"https://dwc.tdwg.org/terms/#record-level","_rn_":"2"},{"1":"language","2":"dc:language","3":"http://purl.org/dc/elements/1.1/language","4":"A language of the resource.","5":"Recommended best practice is to use a controlled vocabulary such as RFC 5646. This term has an equivalent in the dcterms: namespace that allows only an IRI as a value, whereas this term allows for any string literal value.","6":"https://dwc.tdwg.org/terms/#dc:language","7":"Record-level","8":"https://dwc.tdwg.org/terms/#record-level","_rn_":"3"},{"1":"basisOfRecord","2":"dwc:basisOfRecord","3":"http://rs.tdwg.org/dwc/terms/basisOfRecord","4":"The specific nature of the data record.","5":"Recommended best practice is to use a controlled vocabulary such as the set of local names of the identifiers for classes in Darwin Core.","6":"https://dwc.tdwg.org/terms/#dwc:basisOfRecord","7":"Record-level","8":"https://dwc.tdwg.org/terms/#record-level","_rn_":"4"},{"1":"informationWithheld","2":"dwc:informationWithheld","3":"http://rs.tdwg.org/dwc/terms/informationWithheld","4":"Additional information that exists about a resource, but that is not shared publicly. Suggests that alternative data of higher quality may be available on request.","5":"This term has an equivalent in the dwciri: namespace that allows only an IRI as a value, whereas this term allows for any string literal value.","6":"https://dwc.tdwg.org/terms/#dwc:informationWithheld","7":"Record-level","8":"https://dwc.tdwg.org/terms/#record-level","_rn_":"5"},{"1":"dataGeneralizations","2":"dwc:dataGeneralizations","3":"http://rs.tdwg.org/dwc/terms/dataGeneralizations","4":"Actions taken to make the shared data less specific or complete than in its original form. Suggests that alternative data of higher quality may be available on request.","5":"This term has an equivalent in the dwciri: namespace that allows only an IRI as a value, whereas this term allows for any string literal value.","6":"https://dwc.tdwg.org/terms/#dwc:dataGeneralizations","7":"Record-level","8":"https://dwc.tdwg.org/terms/#record-level","_rn_":"6"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(tdwg_terms)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(tdwg_terms)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 500</code></pre>
 </div>
@@ -250,62 +215,25 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="dwc-extension-lists">DwC Extension Lists</h2>
 <p>Next, the following script will pull all of the ac, chrono, dc, … term list CSV files from the TDWG DwC GitHub repo into the <code>data/external/tdwg/</code> subfolder, and the subsequent function will add the set info to the <code>tdwg_terms</code> dataframe.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="fu">find_rstudio_root_file</span>(<span class="st">"scripts"</span>, <span class="st">"data_processing"</span>, <span class="st">"download_dwc_term_sets.R"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="fu">find_rstudio_root_file</span>(<span class="st">"scripts"</span>, <span class="st">"data_processing"</span>, <span class="st">"download_dwc_term_sets.R"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
 <pre><code>10 term set files in /home/jcullis/projects/darwin-birds/data/external/tdwg</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="fu">find_rstudio_root_file</span>(<span class="st">"functions"</span>, <span class="st">"dwc_term_sets.R"</span>))</span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>tdwg_terms <span class="ot">&lt;-</span> <span class="fu">add_dwc_term_sets</span>(tdwg_terms)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="fu">find_rstudio_root_file</span>(<span class="st">"functions"</span>, <span class="st">"dwc_term_sets.R"</span>))</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>tdwg_terms <span class="ot">&lt;-</span> <span class="fu">add_dwc_term_sets</span>(tdwg_terms)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
 <pre><code>dwc: 1 term(s) not in Quick Reference: materialSampleID</code></pre>
 </div>
 <div class="cell-output cell-output-stderr">
 <pre><code>simple_dwc: 1 term(s) not in Quick Reference: materialSampleID</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(tdwg_terms)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>            term_name          qualified_name
-1                type                 dc:type
-2            modified        dcterms:modified
-3            language             dc:language
-4       basisOfRecord       dwc:basisOfRecord
-5 informationWithheld dwc:informationWithheld
-6 dataGeneralizations dwc:dataGeneralizations
-                                        identifier
-1             http://purl.org/dc/elements/1.1/type
-2                http://purl.org/dc/terms/modified
-3         http://purl.org/dc/elements/1.1/language
-4       http://rs.tdwg.org/dwc/terms/basisOfRecord
-5 http://rs.tdwg.org/dwc/terms/informationWithheld
-6 http://rs.tdwg.org/dwc/terms/dataGeneralizations
-                                                                                                                                                                definition
-1                                                                                                                                     The nature or genre of the resource.
-2                                                                                                                                  Date on which the resource was changed.
-3                                                                                                                                              A language of the resource.
-4                                                                                                                                  The specific nature of the data record.
-5      Additional information that exists about a resource, but that is not shared publicly. Suggests that alternative data of higher quality may be available on request.
-6 Actions taken to make the shared data less specific or complete than in its original form. Suggests that alternative data of higher quality may be available on request.
-                                                                                                                                                                                                                           notes
-1                                                                         Must be populated with a value from the DCMI type vocabulary (https://www.dublincore.org/specifications/dublin-core/dcmi-type-vocabulary/2010-10-11/).
-2                                                                                                                                                   Recommended best practice is to use a date that conforms to ISO 8601-1:2019.
-3 Recommended best practice is to use a controlled vocabulary such as RFC 5646. This term has an equivalent in the dcterms: namespace that allows only an IRI as a value, whereas this term allows for any string literal value.
-4                                                                                      Recommended best practice is to use a controlled vocabulary such as the set of local names of the identifiers for classes in Darwin Core.
-5                                                                                This term has an equivalent in the dwciri: namespace that allows only an IRI as a value, whereas this term allows for any string literal value.
-6                                                                                This term has an equivalent in the dwciri: namespace that allows only an IRI as a value, whereas this term allows for any string literal value.
-                                                 link        class
-1                 https://dwc.tdwg.org/terms/#dc:type Record-level
-2        https://dwc.tdwg.org/terms/#dcterms:modified Record-level
-3             https://dwc.tdwg.org/terms/#dc:language Record-level
-4       https://dwc.tdwg.org/terms/#dwc:basisOfRecord Record-level
-5 https://dwc.tdwg.org/terms/#dwc:informationWithheld Record-level
-6 https://dwc.tdwg.org/terms/#dwc:dataGeneralizations Record-level
-                                class_link                sets
-1 https://dwc.tdwg.org/terms/#record-level      dc, simple_dwc
-2 https://dwc.tdwg.org/terms/#record-level dcterms, simple_dwc
-3 https://dwc.tdwg.org/terms/#record-level      dc, simple_dwc
-4 https://dwc.tdwg.org/terms/#record-level     dwc, simple_dwc
-5 https://dwc.tdwg.org/terms/#record-level     dwc, simple_dwc
-6 https://dwc.tdwg.org/terms/#record-level     dwc, simple_dwc</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(tdwg_terms)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":[""],"name":["_rn_"],"type":[""],"align":["left"]},{"label":["term_name"],"name":[1],"type":["chr"],"align":["left"]},{"label":["qualified_name"],"name":[2],"type":["chr"],"align":["left"]},{"label":["identifier"],"name":[3],"type":["chr"],"align":["left"]},{"label":["definition"],"name":[4],"type":["chr"],"align":["left"]},{"label":["notes"],"name":[5],"type":["chr"],"align":["left"]},{"label":["link"],"name":[6],"type":["chr"],"align":["left"]},{"label":["class"],"name":[7],"type":["chr"],"align":["left"]},{"label":["class_link"],"name":[8],"type":["chr"],"align":["left"]},{"label":["sets"],"name":[9],"type":["chr"],"align":["left"]}],"data":[{"1":"type","2":"dc:type","3":"http://purl.org/dc/elements/1.1/type","4":"The nature or genre of the resource.","5":"Must be populated with a value from the DCMI type vocabulary (https://www.dublincore.org/specifications/dublin-core/dcmi-type-vocabulary/2010-10-11/).","6":"https://dwc.tdwg.org/terms/#dc:type","7":"Record-level","8":"https://dwc.tdwg.org/terms/#record-level","9":"dc, simple_dwc","_rn_":"1"},{"1":"modified","2":"dcterms:modified","3":"http://purl.org/dc/terms/modified","4":"Date on which the resource was changed.","5":"Recommended best practice is to use a date that conforms to ISO 8601-1:2019.","6":"https://dwc.tdwg.org/terms/#dcterms:modified","7":"Record-level","8":"https://dwc.tdwg.org/terms/#record-level","9":"dcterms, simple_dwc","_rn_":"2"},{"1":"language","2":"dc:language","3":"http://purl.org/dc/elements/1.1/language","4":"A language of the resource.","5":"Recommended best practice is to use a controlled vocabulary such as RFC 5646. This term has an equivalent in the dcterms: namespace that allows only an IRI as a value, whereas this term allows for any string literal value.","6":"https://dwc.tdwg.org/terms/#dc:language","7":"Record-level","8":"https://dwc.tdwg.org/terms/#record-level","9":"dc, simple_dwc","_rn_":"3"},{"1":"basisOfRecord","2":"dwc:basisOfRecord","3":"http://rs.tdwg.org/dwc/terms/basisOfRecord","4":"The specific nature of the data record.","5":"Recommended best practice is to use a controlled vocabulary such as the set of local names of the identifiers for classes in Darwin Core.","6":"https://dwc.tdwg.org/terms/#dwc:basisOfRecord","7":"Record-level","8":"https://dwc.tdwg.org/terms/#record-level","9":"dwc, simple_dwc","_rn_":"4"},{"1":"informationWithheld","2":"dwc:informationWithheld","3":"http://rs.tdwg.org/dwc/terms/informationWithheld","4":"Additional information that exists about a resource, but that is not shared publicly. Suggests that alternative data of higher quality may be available on request.","5":"This term has an equivalent in the dwciri: namespace that allows only an IRI as a value, whereas this term allows for any string literal value.","6":"https://dwc.tdwg.org/terms/#dwc:informationWithheld","7":"Record-level","8":"https://dwc.tdwg.org/terms/#record-level","9":"dwc, simple_dwc","_rn_":"5"},{"1":"dataGeneralizations","2":"dwc:dataGeneralizations","3":"http://rs.tdwg.org/dwc/terms/dataGeneralizations","4":"Actions taken to make the shared data less specific or complete than in its original form. Suggests that alternative data of higher quality may be available on request.","5":"This term has an equivalent in the dwciri: namespace that allows only an IRI as a value, whereas this term allows for any string literal value.","6":"https://dwc.tdwg.org/terms/#dwc:dataGeneralizations","7":"Record-level","8":"https://dwc.tdwg.org/terms/#record-level","9":"dwc, simple_dwc","_rn_":"6"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
 </div>
 </div>
 </section>
@@ -313,10 +241,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="term-versions-csv">Term Versions CSV</h2>
 <p>First, download the <code>term_versions.csv</code> file from the TDWG Github repo to <code>data/external/tdwg/</code>, and then load it into a dataframe.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>term_versions_url <span class="ot">&lt;-</span> <span class="st">"https://github.com/tdwg/dwc/raw/refs/heads/master/vocabulary/term_versions.csv"</span></span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>term_versions_path <span class="ot">&lt;-</span> <span class="fu">find_root_file</span>(<span class="st">"data"</span>, <span class="st">"external"</span>, <span class="st">"tdwg"</span>, <span class="st">"term_versions.csv"</span>, <span class="at">criterion =</span> is_rstudio_project)</span>
-<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="fu">curl_download</span>(term_versions_url, term_versions_path)</span>
-<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>term_versions_df <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(term_versions_path)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>term_versions_url <span class="ot">&lt;-</span> <span class="st">"https://github.com/tdwg/dwc/raw/refs/heads/master/vocabulary/term_versions.csv"</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>term_versions_path <span class="ot">&lt;-</span> <span class="fu">find_root_file</span>(<span class="st">"data"</span>, <span class="st">"external"</span>, <span class="st">"tdwg"</span>, <span class="st">"term_versions.csv"</span>, <span class="at">criterion =</span> is_rstudio_project)</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="fu">curl_download</span>(term_versions_url, term_versions_path)</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>term_versions <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(term_versions_path)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
 <pre><code>Rows: 1829 Columns: 14
 ── Column specification ────────────────────────────────────────────────────────
@@ -327,75 +255,32 @@ date  (1): issued
 ℹ Use `spec()` to retrieve the full column specification for this data.
 ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(term_versions_df)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 6 × 14
-  iri             term_localName label definition comments examples organized_in
-  &lt;chr&gt;           &lt;chr&gt;          &lt;chr&gt; &lt;chr&gt;      &lt;chr&gt;    &lt;chr&gt;    &lt;chr&gt;       
-1 http://dublinc… language       Lang… A languag… "Recomm… `en` (f… http://purl…
-2 http://dublinc… type           Type  The natur… "Must b… `StillI… http://purl…
-3 http://dublinc… accessRights   Acce… Informati… "Access… `not-fo… http://purl…
-4 http://dublinc… Agent          Agent A resourc… "A pers… `a pers… http://purl…
-5 http://dublinc… bibliographic… Bibl… A bibliog… "From D… `Museum… http://purl…
-6 http://dublinc… Bibliographic… Bibl… A book, a…  &lt;NA&gt;    &lt;NA&gt;     http://purl…
-# ℹ 7 more variables: issued &lt;date&gt;, status &lt;chr&gt;, replaces &lt;chr&gt;,
-#   rdf_type &lt;chr&gt;, term_iri &lt;chr&gt;, abcd_equivalence &lt;chr&gt;, flags &lt;chr&gt;</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(term_versions)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["iri"],"name":[1],"type":["chr"],"align":["left"]},{"label":["term_localName"],"name":[2],"type":["chr"],"align":["left"]},{"label":["label"],"name":[3],"type":["chr"],"align":["left"]},{"label":["definition"],"name":[4],"type":["chr"],"align":["left"]},{"label":["comments"],"name":[5],"type":["chr"],"align":["left"]},{"label":["examples"],"name":[6],"type":["chr"],"align":["left"]},{"label":["organized_in"],"name":[7],"type":["chr"],"align":["left"]},{"label":["issued"],"name":[8],"type":["date"],"align":["right"]},{"label":["status"],"name":[9],"type":["chr"],"align":["left"]},{"label":["replaces"],"name":[10],"type":["chr"],"align":["left"]},{"label":["rdf_type"],"name":[11],"type":["chr"],"align":["left"]},{"label":["term_iri"],"name":[12],"type":["chr"],"align":["left"]},{"label":["abcd_equivalence"],"name":[13],"type":["chr"],"align":["left"]},{"label":["flags"],"name":[14],"type":["chr"],"align":["left"]}],"data":[{"1":"http://dublincore.org/usage/terms/history/#language-007","2":"language","3":"Language","4":"A language of the resource.","5":"Recommended best practice is to use a controlled vocabulary such as RFC 5646.","6":"`en` (for English); `es` (for Spanish)","7":"http://purl.org/dc/elements/1.1/","8":"2008-01-14","9":"recommended","10":"http://dublincore.org/usage/terms/history/#languageT-001","11":"http://www.w3.org/1999/02/22-rdf-syntax-ns#Property","12":"http://purl.org/dc/elements/1.1/language","13":"not in ABCD","14":"simple"},{"1":"http://dublincore.org/usage/terms/history/#type-006","2":"type","3":"Type","4":"The nature or genre of the resource.","5":"Must be populated with a value from the DCMI type vocabulary (https://www.dublincore.org/specifications/dublin-core/dcmi-type-vocabulary/2010-10-11/).","6":"`StillImage`; `MovingImage`; `Sound`; `PhysicalObject`; `Event`; `Text`","7":"http://purl.org/dc/elements/1.1/","8":"2025-06-12","9":"recommended","10":"http://dublincore.org/usage/terms/history/#typeT-001","11":"http://www.w3.org/1999/02/22-rdf-syntax-ns#Property","12":"http://purl.org/dc/elements/1.1/type","13":"not in ABCD","14":"simple"},{"1":"http://dublincore.org/usage/terms/history/#accessRights-002","2":"accessRights","3":"Access Rights","4":"Information about who can access the resource or an indication of its security status.","5":"Access Rights may include information regarding access or restrictions based on privacy, security, or other policies.","6":"`not-for-profit use only` (string literal example); `https://www.fieldmuseum.org/field-museum-natural-history-conditions-and-suggested-norms-use-collections-data-and-images` (URI example)","7":"http://purl.org/dc/terms/","8":"2008-01-14","9":"recommended","10":"http://rs.tdwg.org/dwc/terms/version/AccessConstraints-2008-11-19","11":"http://www.w3.org/1999/02/22-rdf-syntax-ns#Property","12":"http://purl.org/dc/terms/accessRights","13":"not in ABCD","14":"simple"},{"1":"http://dublincore.org/usage/terms/history/#Agent-001","2":"Agent","3":"Agent","4":"A resource that acts or has the power to act.","5":"A person, group, organization, machine, software or other entity that can act. Membership in the dcterms:Agent class is determined by the capacity to act, even if not doing so in a specific context. To act: To participate in an event or process by contributing through behavior, operation, or an effect resulting from active participation — regardless of whether that contribution is intentional, volitional, or conscious.","6":"`a person`; `a team of participants on an expedition`; `a funding agency`; `a particular bioacoustic monitoring installation`; `a software instance`; `a particular camera trap`","7":"http://purl.org/dc/terms/","8":"2008-01-14","9":"recommended","10":"NA","11":"http://www.w3.org/2000/01/rdf-schema#Class","12":"http://purl.org/dc/terms/Agent","13":"not in ABCD","14":"NA"},{"1":"http://dublincore.org/usage/terms/history/#bibliographicCitation-002","2":"bibliographicCitation","3":"Bibliographic Citation","4":"A bibliographic reference for the resource.","5":"From Dublin Core, \"Recommended practice is to include sufficient bibliographic detail to identify the resource as unambiguously as possible.\" The intended usage of this term in Darwin Core is to provide the preferred way to cite the resource itself - \"how to cite this record\". Note that the intended usage of dcterms:references in Darwin Core, by contrast, is to point to the definitive source representation of the resource - \"where to find the as-close-to-original reference, if one is available.","6":"`Museum of Vertebrate Zoology, UC Berkeley. MVZ Mammal Collection (Arctos). Record ID: http://arctos.database.museum/guid/MVZ:Mamm:165861?seid=101356. Source: http://ipt.vertnet.org:8080/ipt/resource.do?r=mvz_mammal.` (Occurrence example); `https://www.gbif.org/species/2439608 Source: GBIF Taxonomic Backbone` (Taxon example); `Rand, K.M., Logerwell, E.A. The first demersal trawl survey of benthic fish and invertebrates in the Beaufort Sea since the late 1970s. Polar Biol 34, 475–488 (2011). https://doi.org/10.1007/s00300-010-0900-2` (Event example)","7":"http://purl.org/dc/terms/","8":"2008-01-14","9":"recommended","10":"NA","11":"http://www.w3.org/1999/02/22-rdf-syntax-ns#Property","12":"http://purl.org/dc/terms/bibliographicCitation","13":"not in ABCD","14":"simple"},{"1":"http://dublincore.org/usage/terms/history/#BibliographicResource-001","2":"BibliographicResource","3":"Bibliographic Resource","4":"A book, article, or other documentary resource.","5":"NA","6":"NA","7":"http://purl.org/dc/terms/","8":"2008-01-14","9":"recommended","10":"NA","11":"http://www.w3.org/2000/01/rdf-schema#Class","12":"http://purl.org/dc/terms/BibliographicResource","13":"not in ABCD","14":"NA"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
 </div>
 </div>
-<p>Next, for each of the terms in the <code>tdwg_terms</code> dataframe, add the date that this term was minted as a new column in the dataframe.</p>
+</div>
+<p>Next, for each of the term identifiers (IRIs) in the <code>tdwg_terms</code> dataframe, add the date that the corresponding term_iri in the term_versions was minted as a new column in the dataframe.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="fu">find_root_file</span>(<span class="st">"functions"</span>, <span class="st">"dwc_minted_on.R"</span>, <span class="at">criterion =</span> is_rstudio_project))</span>
-<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>tdwg_terms <span class="ot">&lt;-</span> <span class="fu">add_dwc_minted_on</span>(tdwg_terms, term_versions_df)</span>
-<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(tdwg_terms)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>            term_name          qualified_name
-1                type                 dc:type
-2            modified        dcterms:modified
-3            language             dc:language
-4       basisOfRecord       dwc:basisOfRecord
-5 informationWithheld dwc:informationWithheld
-6 dataGeneralizations dwc:dataGeneralizations
-                                        identifier
-1             http://purl.org/dc/elements/1.1/type
-2                http://purl.org/dc/terms/modified
-3         http://purl.org/dc/elements/1.1/language
-4       http://rs.tdwg.org/dwc/terms/basisOfRecord
-5 http://rs.tdwg.org/dwc/terms/informationWithheld
-6 http://rs.tdwg.org/dwc/terms/dataGeneralizations
-                                                                                                                                                                definition
-1                                                                                                                                     The nature or genre of the resource.
-2                                                                                                                                  Date on which the resource was changed.
-3                                                                                                                                              A language of the resource.
-4                                                                                                                                  The specific nature of the data record.
-5      Additional information that exists about a resource, but that is not shared publicly. Suggests that alternative data of higher quality may be available on request.
-6 Actions taken to make the shared data less specific or complete than in its original form. Suggests that alternative data of higher quality may be available on request.
-                                                                                                                                                                                                                           notes
-1                                                                         Must be populated with a value from the DCMI type vocabulary (https://www.dublincore.org/specifications/dublin-core/dcmi-type-vocabulary/2010-10-11/).
-2                                                                                                                                                   Recommended best practice is to use a date that conforms to ISO 8601-1:2019.
-3 Recommended best practice is to use a controlled vocabulary such as RFC 5646. This term has an equivalent in the dcterms: namespace that allows only an IRI as a value, whereas this term allows for any string literal value.
-4                                                                                      Recommended best practice is to use a controlled vocabulary such as the set of local names of the identifiers for classes in Darwin Core.
-5                                                                                This term has an equivalent in the dwciri: namespace that allows only an IRI as a value, whereas this term allows for any string literal value.
-6                                                                                This term has an equivalent in the dwciri: namespace that allows only an IRI as a value, whereas this term allows for any string literal value.
-                                                 link        class
-1                 https://dwc.tdwg.org/terms/#dc:type Record-level
-2        https://dwc.tdwg.org/terms/#dcterms:modified Record-level
-3             https://dwc.tdwg.org/terms/#dc:language Record-level
-4       https://dwc.tdwg.org/terms/#dwc:basisOfRecord Record-level
-5 https://dwc.tdwg.org/terms/#dwc:informationWithheld Record-level
-6 https://dwc.tdwg.org/terms/#dwc:dataGeneralizations Record-level
-                                class_link                sets  minted_on
-1 https://dwc.tdwg.org/terms/#record-level      dc, simple_dwc 2025-06-12
-2 https://dwc.tdwg.org/terms/#record-level dcterms, simple_dwc 2025-06-12
-3 https://dwc.tdwg.org/terms/#record-level      dc, simple_dwc 2008-01-14
-4 https://dwc.tdwg.org/terms/#record-level     dwc, simple_dwc 2009-04-24
-5 https://dwc.tdwg.org/terms/#record-level     dwc, simple_dwc 2009-04-24
-6 https://dwc.tdwg.org/terms/#record-level     dwc, simple_dwc 2009-04-24</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="fu">find_root_file</span>(<span class="st">"functions"</span>, <span class="st">"dwc_minted_on.R"</span>, <span class="at">criterion =</span> is_rstudio_project))</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>tdwg_terms <span class="ot">&lt;-</span> <span class="fu">add_dwc_minted_on</span>(tdwg_terms, term_versions)</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(tdwg_terms)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":[""],"name":["_rn_"],"type":[""],"align":["left"]},{"label":["term_name"],"name":[1],"type":["chr"],"align":["left"]},{"label":["qualified_name"],"name":[2],"type":["chr"],"align":["left"]},{"label":["identifier"],"name":[3],"type":["chr"],"align":["left"]},{"label":["definition"],"name":[4],"type":["chr"],"align":["left"]},{"label":["notes"],"name":[5],"type":["chr"],"align":["left"]},{"label":["link"],"name":[6],"type":["chr"],"align":["left"]},{"label":["class"],"name":[7],"type":["chr"],"align":["left"]},{"label":["class_link"],"name":[8],"type":["chr"],"align":["left"]},{"label":["sets"],"name":[9],"type":["chr"],"align":["left"]},{"label":["minted_on"],"name":[10],"type":["chr"],"align":["left"]}],"data":[{"1":"type","2":"dc:type","3":"http://purl.org/dc/elements/1.1/type","4":"The nature or genre of the resource.","5":"Must be populated with a value from the DCMI type vocabulary (https://www.dublincore.org/specifications/dublin-core/dcmi-type-vocabulary/2010-10-11/).","6":"https://dwc.tdwg.org/terms/#dc:type","7":"Record-level","8":"https://dwc.tdwg.org/terms/#record-level","9":"dc, simple_dwc","10":"2025-06-12","_rn_":"1"},{"1":"modified","2":"dcterms:modified","3":"http://purl.org/dc/terms/modified","4":"Date on which the resource was changed.","5":"Recommended best practice is to use a date that conforms to ISO 8601-1:2019.","6":"https://dwc.tdwg.org/terms/#dcterms:modified","7":"Record-level","8":"https://dwc.tdwg.org/terms/#record-level","9":"dcterms, simple_dwc","10":"2025-06-12","_rn_":"2"},{"1":"language","2":"dc:language","3":"http://purl.org/dc/elements/1.1/language","4":"A language of the resource.","5":"Recommended best practice is to use a controlled vocabulary such as RFC 5646. This term has an equivalent in the dcterms: namespace that allows only an IRI as a value, whereas this term allows for any string literal value.","6":"https://dwc.tdwg.org/terms/#dc:language","7":"Record-level","8":"https://dwc.tdwg.org/terms/#record-level","9":"dc, simple_dwc","10":"2008-01-14","_rn_":"3"},{"1":"basisOfRecord","2":"dwc:basisOfRecord","3":"http://rs.tdwg.org/dwc/terms/basisOfRecord","4":"The specific nature of the data record.","5":"Recommended best practice is to use a controlled vocabulary such as the set of local names of the identifiers for classes in Darwin Core.","6":"https://dwc.tdwg.org/terms/#dwc:basisOfRecord","7":"Record-level","8":"https://dwc.tdwg.org/terms/#record-level","9":"dwc, simple_dwc","10":"2009-04-24","_rn_":"4"},{"1":"informationWithheld","2":"dwc:informationWithheld","3":"http://rs.tdwg.org/dwc/terms/informationWithheld","4":"Additional information that exists about a resource, but that is not shared publicly. Suggests that alternative data of higher quality may be available on request.","5":"This term has an equivalent in the dwciri: namespace that allows only an IRI as a value, whereas this term allows for any string literal value.","6":"https://dwc.tdwg.org/terms/#dwc:informationWithheld","7":"Record-level","8":"https://dwc.tdwg.org/terms/#record-level","9":"dwc, simple_dwc","10":"2009-04-24","_rn_":"5"},{"1":"dataGeneralizations","2":"dwc:dataGeneralizations","3":"http://rs.tdwg.org/dwc/terms/dataGeneralizations","4":"Actions taken to make the shared data less specific or complete than in its original form. Suggests that alternative data of higher quality may be available on request.","5":"This term has an equivalent in the dwciri: namespace that allows only an IRI as a value, whereas this term allows for any string literal value.","6":"https://dwc.tdwg.org/terms/#dwc:dataGeneralizations","7":"Record-level","8":"https://dwc.tdwg.org/terms/#record-level","9":"dwc, simple_dwc","10":"2009-04-24","_rn_":"6"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
 </div>
 </div>
 <p>Write the updated <code>tdwg_terms</code> dataframe to a CSV file.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>tdwg_terms_path <span class="ot">&lt;-</span> <span class="fu">find_rstudio_root_file</span>(<span class="st">"data"</span>, <span class="st">"processed"</span>, <span class="st">"tdwg_dwc_terms.csv"</span>)</span>
-<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="fu">write_csv</span>(tdwg_terms, tdwg_terms_path)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>tdwg_terms_path <span class="ot">&lt;-</span> <span class="fu">find_rstudio_root_file</span>(<span class="st">"data"</span>, <span class="st">"processed"</span>, <span class="st">"tdwg_dwc_terms.csv"</span>)</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="fu">write_csv</span>(tdwg_terms, tdwg_terms_path)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="check-for-duplicated-terms" class="level2">
@@ -403,28 +288,19 @@ date  (1): issued
 <p>There are duplicates present in the term_names column, so typically the qualified_name field is what is used to get a unique identifier for the term, as it includes the namespace. However, there may be instances where we want to use the term_name as a unique identifier, so we will attempt to de-duplicate on the term_name, and store the extra information in additional fields.</p>
 <p>First, summarize information about duplicates, based on the classes the term is a member of.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>tdwg_dupes <span class="ot">&lt;-</span> tdwg_terms <span class="sc">|&gt;</span> <span class="fu">group_by</span>(term_name) <span class="sc">|&gt;</span> <span class="fu">filter</span>(<span class="fu">n</span>() <span class="sc">&gt;</span> <span class="dv">1</span>) <span class="sc">|&gt;</span> <span class="fu">summarize</span>(<span class="at">copies =</span> <span class="fu">n</span>(), <span class="at">classes =</span> <span class="fu">paste</span>(<span class="fu">sort</span>(<span class="fu">unique</span>(class)), <span class="at">collapse =</span> <span class="st">", "</span>))</span>
-<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>tdwg_dupes</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 113 × 3
-   term_name                         copies classes                          
-   &lt;chr&gt;                              &lt;int&gt; &lt;chr&gt;                            
- 1 absentTaxa                             2 MachineObservation, Survey       
- 2 assayType                              2 MolecularProtocol, UseWithIRI    
- 3 assertionBy                            2 Assertion, UseWithIRI            
- 4 assertionType                          2 Assertion, UseWithIRI            
- 5 assertionUnit                          2 Assertion, UseWithIRI            
- 6 assertionValue                         2 Assertion, UseWithIRI            
- 7 behavior                               2 Occurrence, UseWithIRI           
- 8 bibliographicIdentifierType            2 BibliographicResource, UseWithIRI
- 9 caste                                  2 Occurrence, UseWithIRI           
-10 chronometricAgeConversionProtocol      2 ChronometricAge, UseWithIRI      
-# ℹ 103 more rows</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>tdwg_dupes <span class="ot">&lt;-</span> tdwg_terms <span class="sc">|&gt;</span> <span class="fu">group_by</span>(term_name) <span class="sc">|&gt;</span> <span class="fu">filter</span>(<span class="fu">n</span>() <span class="sc">&gt;</span> <span class="dv">1</span>) <span class="sc">|&gt;</span> <span class="fu">summarize</span>(<span class="at">copies =</span> <span class="fu">n</span>(), <span class="at">classes =</span> <span class="fu">paste</span>(<span class="fu">sort</span>(<span class="fu">unique</span>(class)), <span class="at">collapse =</span> <span class="st">", "</span>))</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>tdwg_dupes</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["term_name"],"name":[1],"type":["chr"],"align":["left"]},{"label":["copies"],"name":[2],"type":["int"],"align":["right"]},{"label":["classes"],"name":[3],"type":["chr"],"align":["left"]}],"data":[{"1":"absentTaxa","2":"2","3":"MachineObservation, Survey"},{"1":"assayType","2":"2","3":"MolecularProtocol, UseWithIRI"},{"1":"assertionBy","2":"2","3":"Assertion, UseWithIRI"},{"1":"assertionType","2":"2","3":"Assertion, UseWithIRI"},{"1":"assertionUnit","2":"2","3":"Assertion, UseWithIRI"},{"1":"assertionValue","2":"2","3":"Assertion, UseWithIRI"},{"1":"behavior","2":"2","3":"Occurrence, UseWithIRI"},{"1":"bibliographicIdentifierType","2":"2","3":"BibliographicResource, UseWithIRI"},{"1":"caste","2":"2","3":"Occurrence, UseWithIRI"},{"1":"chronometricAgeConversionProtocol","2":"2","3":"ChronometricAge, UseWithIRI"},{"1":"chronometricAgeDeterminedBy","2":"2","3":"ChronometricAge, UseWithIRI"},{"1":"chronometricAgeProtocol","2":"2","3":"ChronometricAge, UseWithIRI"},{"1":"chronometricAgeUncertaintyMethod","2":"2","3":"ChronometricAge, UseWithIRI"},{"1":"classificationSystem","2":"2","3":"Taxon, UseWithIRI"},{"1":"compilationSourceTypes","2":"2","3":"Survey, UseWithIRI"},{"1":"compilationTypes","2":"2","3":"Survey, UseWithIRI"},{"1":"dataGeneralizations","2":"2","3":"Record-level, UseWithIRI"},{"1":"degreeOfEstablishment","2":"2","3":"Occurrence, UseWithIRI"},{"1":"discipline","2":"2","3":"MaterialEntity, UseWithIRI"},{"1":"disposition","2":"2","3":"MaterialEntity, UseWithIRI"},{"1":"earliestChronometricAgeReferenceSystem","2":"2","3":"ChronometricAge, UseWithIRI"},{"1":"establishmentMeans","2":"2","3":"Occurrence, UseWithIRI"},{"1":"eventCategory","2":"2","3":"Event, UseWithIRI"},{"1":"eventDurationUnit","2":"2","3":"Event, UseWithIRI"},{"1":"eventType","2":"2","3":"Event, UseWithIRI"},{"1":"excludedDegreeOfEstablishmentScope","2":"2","3":"Survey, UseWithIRI"},{"1":"excludedGrowthFormScope","2":"2","3":"Survey, UseWithIRI"},{"1":"excludedHabitatScope","2":"2","3":"Survey, UseWithIRI"},{"1":"excludedLifeStageScope","2":"2","3":"Survey, UseWithIRI"},{"1":"excludedTaxonomicScope","2":"2","3":"Survey, UseWithIRI"},{"1":"fieldNotes","2":"2","3":"Event, UseWithIRI"},{"1":"fieldNumber","2":"2","3":"Event, UseWithIRI"},{"1":"footprintSRS","2":"2","3":"Location, UseWithIRI"},{"1":"footprintWKT","2":"2","3":"Location, UseWithIRI"},{"1":"fundingAttribution","2":"2","3":"Provenance, UseWithIRI"},{"1":"geodeticDatum","2":"2","3":"Location, UseWithIRI"},{"1":"geologicEvent","2":"2","3":"GeologicalContext, UseWithIRI"},{"1":"geologicProvince","2":"2","3":"GeologicalContext, UseWithIRI"},{"1":"georeferenceProtocol","2":"2","3":"Location, UseWithIRI"},{"1":"georeferenceSources","2":"2","3":"Location, UseWithIRI"},{"1":"georeferenceVerificationStatus","2":"2","3":"Occurrence, UseWithIRI"},{"1":"georeferencedBy","2":"2","3":"Location, UseWithIRI"},{"1":"geospatialScopeAreaUnit","2":"2","3":"Survey, UseWithIRI"},{"1":"habitat","2":"2","3":"Event, UseWithIRI"},{"1":"hazardType","2":"2","3":"MaterialEntity, UseWithIRI"},{"1":"identificationQualifier","2":"2","3":"Identification, UseWithIRI"},{"1":"identificationType","2":"2","3":"Identification, UseWithIRI"},{"1":"identificationVerificationStatus","2":"2","3":"Identification, UseWithIRI"},{"1":"identifiedBy","2":"2","3":"Identification, UseWithIRI"},{"1":"informationWithheld","2":"2","3":"Record-level, UseWithIRI"},{"1":"inventoryTypes","2":"2","3":"Survey, UseWithIRI"},{"1":"language","2":"2","3":"Record-level, UseWithIRI"},{"1":"latestChronometricAgeReferenceSystem","2":"2","3":"ChronometricAge, UseWithIRI"},{"1":"lifeStage","2":"2","3":"Occurrence, UseWithIRI"},{"1":"locationAccordingTo","2":"2","3":"Location, UseWithIRI"},{"1":"materialDated","2":"2","3":"ChronometricAge, UseWithIRI"},{"1":"materialEntityCategory","2":"2","3":"MaterialEntity, UseWithIRI"},{"1":"materialEntityType","2":"2","3":"MaterialEntity, UseWithIRI"},{"1":"materialProportion","2":"2","3":"MaterialEntity, UseWithIRI"},{"1":"materialRole","2":"2","3":"MaterialEntity, UseWithIRI"},{"1":"materialSampleTypes","2":"2","3":"Survey, UseWithIRI"},{"1":"measuredChemistrySource","2":"2","3":"GeologicalMaterial, UseWithIRI"},{"1":"measurementDeterminedBy","2":"2","3":"MeasurementOrFact, UseWithIRI"},{"1":"measurementMethod","2":"2","3":"MeasurementOrFact, UseWithIRI"},{"1":"measurementType","2":"2","3":"MeasurementOrFact, UseWithIRI"},{"1":"measurementUnit","2":"2","3":"MeasurementOrFact, UseWithIRI"},{"1":"measurementValue","2":"2","3":"MeasurementOrFact, UseWithIRI"},{"1":"mineralogicalAnalysisProtocol","2":"2","3":"GeologicalMaterial, UseWithIRI"},{"1":"nonTargetTaxa","2":"2","3":"Survey, UseWithIRI"},{"1":"objectQuantityType","2":"2","3":"MaterialEntity, UseWithIRI"},{"1":"occurrenceStatus","2":"2","3":"Occurrence, UseWithIRI"},{"1":"organismInteractionType","2":"2","3":"OrganismInteraction, UseWithIRI"},{"1":"organismPart","2":"2","3":"Organism, UseWithIRI"},{"1":"organismQuantityType","2":"2","3":"Occurrence, UseWithIRI"},{"1":"organismScope","2":"2","3":"Organism, UseWithIRI"},{"1":"pathway","2":"2","3":"Occurrence, UseWithIRI"},{"1":"preferredSpatialRepresentation","2":"2","3":"Location, UseWithIRI"},{"1":"preparations","2":"2","3":"MaterialEntity, UseWithIRI"},{"1":"protocolNames","2":"2","3":"Survey, UseWithIRI"},{"1":"protocolReferences","2":"2","3":"Protocol, Survey"},{"1":"protocolType","2":"2","3":"Protocol, UseWithIRI"},{"1":"recordNumber","2":"2","3":"Occurrence, UseWithIRI"},{"1":"recordedBy","2":"2","3":"Occurrence, UseWithIRI"},{"1":"reproductiveCondition","2":"2","3":"Occurrence, UseWithIRI"},{"1":"sampleSizeUnit","2":"2","3":"Event, UseWithIRI"},{"1":"sampledFeatureType","2":"2","3":"MaterialEntity, UseWithIRI"},{"1":"sampledSubstrateCategory","2":"2","3":"Event, UseWithIRI"},{"1":"sampledSubstrateLayer","2":"2","3":"Event, UseWithIRI"},{"1":"samplingEffortProtocol","2":"2","3":"Survey, UseWithIRI"},{"1":"samplingEffortUnit","2":"2","3":"Survey, UseWithIRI"},{"1":"samplingPerformedBy","2":"2","3":"Survey, UseWithIRI"},{"1":"samplingProtocol","2":"2","3":"Event, UseWithIRI"},{"1":"sex","2":"2","3":"Occurrence, UseWithIRI"},{"1":"siteNumber","2":"2","3":"Location, UseWithIRI"},{"1":"substrate","2":"2","3":"Occurrence, UseWithIRI"},{"1":"surveySiteType","2":"2","3":"Survey, UseWithIRI"},{"1":"surveyTargetType","2":"2","3":"SurveyTarget, UseWithIRI"},{"1":"surveyTargetUnit","2":"2","3":"SurveyTarget, UseWithIRI"},{"1":"surveyTargetValue","2":"2","3":"SurveyTarget, UseWithIRI"},{"1":"targetDegreeOfEstablishmentScope","2":"2","3":"Survey, UseWithIRI"},{"1":"targetGrowthFormScope","2":"2","3":"Survey, UseWithIRI"},{"1":"targetHabitatScope","2":"2","3":"Survey, UseWithIRI"},{"1":"targetLifeStageScope","2":"2","3":"Survey, UseWithIRI"},{"1":"targetTaxonomicScope","2":"2","3":"Survey, UseWithIRI"},{"1":"taxonCompletenessProtocols","2":"2","3":"Survey, UseWithIRI"},{"1":"taxonCompletenessReported","2":"2","3":"Survey, UseWithIRI"},{"1":"taxonFormula","2":"2","3":"Identification, UseWithIRI"},{"1":"totalAreaSampledUnit","2":"2","3":"Survey, UseWithIRI"},{"1":"typeStatus","2":"2","3":"Identification, UseWithIRI"},{"1":"verbatimCoordinateSystem","2":"2","3":"Location, UseWithIRI"},{"1":"verbatimSRS","2":"2","3":"Location, UseWithIRI"},{"1":"verticalDatum","2":"2","3":"Location, UseWithIRI"},{"1":"vitality","2":"2","3":"Occurrence, UseWithIRI"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
 </div>
 </div>
 <p>Throw an error if the ‘copies’ column does not always have a value of 2:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">all</span>(tdwg_dupes<span class="sc">$</span>copies <span class="sc">==</span> <span class="dv">2</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">all</span>(tdwg_dupes<span class="sc">$</span>copies <span class="sc">==</span> <span class="dv">2</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Nearly all of the duplicated terms have one term definition for the standard version, and an additional definition for the UseWithIRI version. An exception is the absentTaxa term, but this is part of eco as well as ecoiri sets. A few other duplicates to note:</p>
 <table class="caption-top table">
@@ -458,91 +334,33 @@ date  (1): issued
 </tr>
 </tbody>
 </table>
-<p>It’s not clear yet whether we will plan to make use of the IRI terms. It seems they may have advantages when dealing with automated tools. More information about IRI can be found in the <a href="https://dwc.tdwg.org/rdf/">Darwin Core RDF Guide</a>.</p>
+<p>It’s not clear yet whether we will plan to make use of the IRI terms. It seems they may have advantages when dealing with automated tools, and GBIF may also be making use of them. More information about IRI can be found in the <a href="https://dwc.tdwg.org/rdf/">Darwin Core RDF Guide</a>.</p>
 <p>Towards simplifying this term list somewhat, we will next run a function that will merge the duplicated terms, and add extra columns for the IRI version in the case where there is duplication: qualified_name_iri, identifier_iri, link_iri, class_iri, class_link_iri, sets_iri. In the case where the duplicated</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="fu">find_rstudio_root_file</span>(<span class="st">"functions"</span>, <span class="st">"dwc_iri_terms.R"</span>))</span>
-<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>tdwg_terms_unique <span class="ot">&lt;-</span> <span class="fu">merge_dwc_iri_terms</span>(tdwg_terms)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="fu">find_rstudio_root_file</span>(<span class="st">"functions"</span>, <span class="st">"dwc_unique_terms.R"</span>))</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>tdwg_terms_unique <span class="ot">&lt;-</span> <span class="fu">merge_dwc_unique_terms</span>(tdwg_terms)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
 <pre><code>No single IRI variant for 1 term(s); kept the first row: protocolReferences</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(tdwg_terms_unique)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>            term_name          qualified_name
-1                type                 dc:type
-2            modified        dcterms:modified
-3            language             dc:language
-4       basisOfRecord       dwc:basisOfRecord
-5 informationWithheld dwc:informationWithheld
-6 dataGeneralizations dwc:dataGeneralizations
-                                        identifier
-1             http://purl.org/dc/elements/1.1/type
-2                http://purl.org/dc/terms/modified
-3         http://purl.org/dc/elements/1.1/language
-4       http://rs.tdwg.org/dwc/terms/basisOfRecord
-5 http://rs.tdwg.org/dwc/terms/informationWithheld
-6 http://rs.tdwg.org/dwc/terms/dataGeneralizations
-                                                                                                                                                                definition
-1                                                                                                                                     The nature or genre of the resource.
-2                                                                                                                                  Date on which the resource was changed.
-3                                                                                                                                              A language of the resource.
-4                                                                                                                                  The specific nature of the data record.
-5      Additional information that exists about a resource, but that is not shared publicly. Suggests that alternative data of higher quality may be available on request.
-6 Actions taken to make the shared data less specific or complete than in its original form. Suggests that alternative data of higher quality may be available on request.
-                                                                                                                                                                                                                           notes
-1                                                                         Must be populated with a value from the DCMI type vocabulary (https://www.dublincore.org/specifications/dublin-core/dcmi-type-vocabulary/2010-10-11/).
-2                                                                                                                                                   Recommended best practice is to use a date that conforms to ISO 8601-1:2019.
-3 Recommended best practice is to use a controlled vocabulary such as RFC 5646. This term has an equivalent in the dcterms: namespace that allows only an IRI as a value, whereas this term allows for any string literal value.
-4                                                                                      Recommended best practice is to use a controlled vocabulary such as the set of local names of the identifiers for classes in Darwin Core.
-5                                                                                This term has an equivalent in the dwciri: namespace that allows only an IRI as a value, whereas this term allows for any string literal value.
-6                                                                                This term has an equivalent in the dwciri: namespace that allows only an IRI as a value, whereas this term allows for any string literal value.
-                                                 link        class
-1                 https://dwc.tdwg.org/terms/#dc:type Record-level
-2        https://dwc.tdwg.org/terms/#dcterms:modified Record-level
-3             https://dwc.tdwg.org/terms/#dc:language Record-level
-4       https://dwc.tdwg.org/terms/#dwc:basisOfRecord Record-level
-5 https://dwc.tdwg.org/terms/#dwc:informationWithheld Record-level
-6 https://dwc.tdwg.org/terms/#dwc:dataGeneralizations Record-level
-                                class_link                sets  minted_on
-1 https://dwc.tdwg.org/terms/#record-level      dc, simple_dwc 2025-06-12
-2 https://dwc.tdwg.org/terms/#record-level dcterms, simple_dwc 2025-06-12
-3 https://dwc.tdwg.org/terms/#record-level      dc, simple_dwc 2008-01-14
-4 https://dwc.tdwg.org/terms/#record-level     dwc, simple_dwc 2009-04-24
-5 https://dwc.tdwg.org/terms/#record-level     dwc, simple_dwc 2009-04-24
-6 https://dwc.tdwg.org/terms/#record-level     dwc, simple_dwc 2009-04-24
-          qualified_name_iri                                 identifier_iri
-1                       &lt;NA&gt;                                           &lt;NA&gt;
-2                       &lt;NA&gt;                                           &lt;NA&gt;
-3           dcterms:language              http://purl.org/dc/terms/language
-4                       &lt;NA&gt;                                           &lt;NA&gt;
-5 dwciri:informationWithheld http://rs.tdwg.org/dwc/iri/informationWithheld
-6 dwciri:dataGeneralizations http://rs.tdwg.org/dwc/iri/dataGeneralizations
-                                                link_iri  class_iri
-1                                                   &lt;NA&gt;       &lt;NA&gt;
-2                                                   &lt;NA&gt;       &lt;NA&gt;
-3           https://dwc.tdwg.org/terms/#dcterms:language UseWithIRI
-4                                                   &lt;NA&gt;       &lt;NA&gt;
-5 https://dwc.tdwg.org/terms/#dwciri:informationWithheld UseWithIRI
-6 https://dwc.tdwg.org/terms/#dwciri:dataGeneralizations UseWithIRI
-                          class_link_iri            sets_iri
-1                                   &lt;NA&gt;                &lt;NA&gt;
-2                                   &lt;NA&gt;                &lt;NA&gt;
-3 https://dwc.tdwg.org/terms/#usewithiri dcterms, simple_dwc
-4                                   &lt;NA&gt;                &lt;NA&gt;
-5 https://dwc.tdwg.org/terms/#usewithiri              dwciri
-6 https://dwc.tdwg.org/terms/#usewithiri              dwciri</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(tdwg_terms_unique)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":[""],"name":["_rn_"],"type":[""],"align":["left"]},{"label":["term_name"],"name":[1],"type":["chr"],"align":["left"]},{"label":["qualified_name"],"name":[2],"type":["chr"],"align":["left"]},{"label":["identifier"],"name":[3],"type":["chr"],"align":["left"]},{"label":["definition"],"name":[4],"type":["chr"],"align":["left"]},{"label":["notes"],"name":[5],"type":["chr"],"align":["left"]},{"label":["link"],"name":[6],"type":["chr"],"align":["left"]},{"label":["class"],"name":[7],"type":["chr"],"align":["left"]},{"label":["class_link"],"name":[8],"type":["chr"],"align":["left"]},{"label":["sets"],"name":[9],"type":["chr"],"align":["left"]},{"label":["minted_on"],"name":[10],"type":["chr"],"align":["left"]},{"label":["qualified_name_secondary"],"name":[11],"type":["chr"],"align":["left"]},{"label":["identifier_secondary"],"name":[12],"type":["chr"],"align":["left"]},{"label":["link_secondary"],"name":[13],"type":["chr"],"align":["left"]},{"label":["class_secondary"],"name":[14],"type":["chr"],"align":["left"]},{"label":["class_link_secondary"],"name":[15],"type":["chr"],"align":["left"]},{"label":["sets_secondary"],"name":[16],"type":["chr"],"align":["left"]}],"data":[{"1":"type","2":"dc:type","3":"http://purl.org/dc/elements/1.1/type","4":"The nature or genre of the resource.","5":"Must be populated with a value from the DCMI type vocabulary (https://www.dublincore.org/specifications/dublin-core/dcmi-type-vocabulary/2010-10-11/).","6":"https://dwc.tdwg.org/terms/#dc:type","7":"Record-level","8":"https://dwc.tdwg.org/terms/#record-level","9":"dc, simple_dwc","10":"2025-06-12","11":"NA","12":"NA","13":"NA","14":"NA","15":"NA","16":"NA","_rn_":"1"},{"1":"modified","2":"dcterms:modified","3":"http://purl.org/dc/terms/modified","4":"Date on which the resource was changed.","5":"Recommended best practice is to use a date that conforms to ISO 8601-1:2019.","6":"https://dwc.tdwg.org/terms/#dcterms:modified","7":"Record-level","8":"https://dwc.tdwg.org/terms/#record-level","9":"dcterms, simple_dwc","10":"2025-06-12","11":"NA","12":"NA","13":"NA","14":"NA","15":"NA","16":"NA","_rn_":"2"},{"1":"language","2":"dc:language","3":"http://purl.org/dc/elements/1.1/language","4":"A language of the resource.","5":"Recommended best practice is to use a controlled vocabulary such as RFC 5646. This term has an equivalent in the dcterms: namespace that allows only an IRI as a value, whereas this term allows for any string literal value.","6":"https://dwc.tdwg.org/terms/#dc:language","7":"Record-level","8":"https://dwc.tdwg.org/terms/#record-level","9":"dc, simple_dwc","10":"2008-01-14","11":"dcterms:language","12":"http://purl.org/dc/terms/language","13":"https://dwc.tdwg.org/terms/#dcterms:language","14":"UseWithIRI","15":"https://dwc.tdwg.org/terms/#usewithiri","16":"dcterms, simple_dwc","_rn_":"3"},{"1":"basisOfRecord","2":"dwc:basisOfRecord","3":"http://rs.tdwg.org/dwc/terms/basisOfRecord","4":"The specific nature of the data record.","5":"Recommended best practice is to use a controlled vocabulary such as the set of local names of the identifiers for classes in Darwin Core.","6":"https://dwc.tdwg.org/terms/#dwc:basisOfRecord","7":"Record-level","8":"https://dwc.tdwg.org/terms/#record-level","9":"dwc, simple_dwc","10":"2009-04-24","11":"NA","12":"NA","13":"NA","14":"NA","15":"NA","16":"NA","_rn_":"4"},{"1":"informationWithheld","2":"dwc:informationWithheld","3":"http://rs.tdwg.org/dwc/terms/informationWithheld","4":"Additional information that exists about a resource, but that is not shared publicly. Suggests that alternative data of higher quality may be available on request.","5":"This term has an equivalent in the dwciri: namespace that allows only an IRI as a value, whereas this term allows for any string literal value.","6":"https://dwc.tdwg.org/terms/#dwc:informationWithheld","7":"Record-level","8":"https://dwc.tdwg.org/terms/#record-level","9":"dwc, simple_dwc","10":"2009-04-24","11":"dwciri:informationWithheld","12":"http://rs.tdwg.org/dwc/iri/informationWithheld","13":"https://dwc.tdwg.org/terms/#dwciri:informationWithheld","14":"UseWithIRI","15":"https://dwc.tdwg.org/terms/#usewithiri","16":"dwciri","_rn_":"5"},{"1":"dataGeneralizations","2":"dwc:dataGeneralizations","3":"http://rs.tdwg.org/dwc/terms/dataGeneralizations","4":"Actions taken to make the shared data less specific or complete than in its original form. Suggests that alternative data of higher quality may be available on request.","5":"This term has an equivalent in the dwciri: namespace that allows only an IRI as a value, whereas this term allows for any string literal value.","6":"https://dwc.tdwg.org/terms/#dwc:dataGeneralizations","7":"Record-level","8":"https://dwc.tdwg.org/terms/#record-level","9":"dwc, simple_dwc","10":"2009-04-24","11":"dwciri:dataGeneralizations","12":"http://rs.tdwg.org/dwc/iri/dataGeneralizations","13":"https://dwc.tdwg.org/terms/#dwciri:dataGeneralizations","14":"UseWithIRI","15":"https://dwc.tdwg.org/terms/#usewithiri","16":"dwciri","_rn_":"6"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(tdwg_terms_unique)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(tdwg_terms_unique)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 387</code></pre>
 </div>
 </div>
 <p>Write the unique terms list to a separate CSV file.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>tdwg_terms_unique_path <span class="ot">&lt;-</span> <span class="fu">find_rstudio_root_file</span>(<span class="st">"data"</span>, <span class="st">"processed"</span>, <span class="st">"tdwg_dwc_terms_unique.csv"</span>)</span>
-<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a><span class="fu">write_csv</span>(tdwg_terms_unique, tdwg_terms_unique_path)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>tdwg_terms_unique_path <span class="ot">&lt;-</span> <span class="fu">find_rstudio_root_file</span>(<span class="st">"data"</span>, <span class="st">"processed"</span>, <span class="st">"tdwg_dwc_terms_unique.csv"</span>)</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="fu">write_csv</span>(tdwg_terms_unique, tdwg_terms_unique_path)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 
 

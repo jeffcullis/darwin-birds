@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>index – My Project</title>
+<title>Darwin Core and BMDE Notebooks – Darwin Core and BMDE</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -88,7 +88,7 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">index</h1>
+<h1 class="title">Darwin Core and BMDE Notebooks</h1>
 </div>
 
 
@@ -105,8 +105,11 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p><a href="bmde_schema.html">BMDE Schema</a></p>
-<p><a href="tdwg_dwc_terms.html">TDWG DwC terms</a></p>
+<p>Note: see the <code>notebooks/</code> subfolder in the repository for a current list of all files.</p>
+<p><a href="./bmde_schema.html">BMDE Schema</a> * Pulls down BMDE tables from the NatureCounts website, including minimum, standard, and extended lists. * Saves these CSVs to the <code>data/external</code> subfolder. * Compiles the terms and builds a column showing which sets (min,std,ext) each term comes from. * Writes the compiled table to a CSV in <code>data/processed</code> subfolder.</p>
+<p><a href="./tdwg_dwc_terms.html">TDWG DwC Terms</a> * Downloads and imports TDWG DwC term definitions from * DwC quick reference guide website * Various subsets of DwC terms defined in the TDWG DwC GitHub repo * The <code>term_versions.csv</code> file in the repo * Compiles the term information into a single dataframe/output CSV with ~500 terms * Identifies 113 terms where term_name is duplicated but term identifier (iri) differs. * Writes a table/CSV where 387 TDWG term names are unique, moving duplicated term information to `*_secondary* columns.</p>
+<p><a href="./gbif_dwc_terms.html">GBIF DwC Terms</a> * Downloads the list of ~250 DwC terms from the GBIF API to a table/CSV file. * Adds a gbif_* prefix to the column names and then merges with the TDWG DwC term table * Writes the merged table to a CSV * Presence/absence comparison of terms between TDWG and GBIF sources</p>
+<p><a href="./bmde_dwc_comparison.html">BMDE DwC Comparison</a> * Loads combined GBIF/TDWG DwC term data from CSV * Loads BMDE schema data from CSV * Identifies 40 terms that are identical up to differences in capitalization</p>
 
 
 
