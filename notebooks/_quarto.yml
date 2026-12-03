@@ -7,5 +7,6 @@ website:
 
 format:
   html:
+    df-print: paged
     theme: cosmo
     toc: true

@@ -34,7 +34,7 @@ dwc_terms <- read_csv(dwc_terms_path)
 Check for term names in common between BMDE and DwC term lists, irrespective of capitalization.
 
 ```{r}
-common_names <- intersect(tolower(bmde_terms$field), tolower(dwc_terms$gbif_tdwg_term_name))
+common_names <- intersect(tolower(bmde_terms$field), tolower(dwc_terms$tdwg_gbif_term_name))
 common_names
 ```
 
@@ -44,76 +44,63 @@ Any duplicates in the above list?
 unique(common_names[duplicated(common_names)])
 ```
 
-Pull the BMDE term name and some TDWG/GBIF details for the terms that are in common.
+Pull the BMDE term name and some TDWG/GBIF details for the terms that are in common, and write to CSV.
 
 ```{r}
 bmde_column_selection <- bmde_terms |> mutate(term_lc = tolower(field)) |> select(term_lc, bmde_field_name = field, bmde_field_description = description)
-dwc_column_selection <- dwc_terms |> mutate(term_lc = tolower(tdwg_gbif_term_name)) |> select(term_lc, dwc_term_name = tdwg_gbif_term_name, dwc_id = identifier, tdwg, gbif, tdwg_class = class, tdwg_sets = sets, gbif_group)
+dwc_column_selection <- dwc_terms |> mutate(term_lc = tolower(tdwg_gbif_term_name)) |> select(term_lc, dwc_term_name = tdwg_gbif_term_name, dwc_id = identifier, tdwg, gbif, tdwg_definition = definition, tdwg_class = class, tdwg_sets = sets, tdwg_minted_on = minted_on, gbif_group)
 bmde_dwc_common <- inner_join(bmde_column_selection, dwc_column_selection, by = "term_lc")
+bmde_dwc_common_path <- find_rstudio_root_file("data", "processed", "bmde_dwc_common_terms.csv")
+write_csv(bmde_dwc_common, bmde_dwc_common_path)
+bmde_dwc_common
 ```
 
-BMDE terms that are not in any DwC term list.
+Next, show BMDE terms that are not in any DwC term list, and write to CSV.
 
-## 'Recent' DwC Terms
+```{r}
+bmde_only <- anti_join(bmde_column_selection, dwc_column_selection, by = "term_lc")
+bmde_only_path <- find_rstudio_root_file("data", "processed", "bmde_only_terms.csv")
+write_csv(bmde_only, bmde_only_path)
+bmde_only
+```
+
+Some potential fuzzier matches have been compiled into a CSV. First load the data. Note there are a couple of duplicated terms in the BMDE field column.
+
+```{r}
+bmde_dwc_similar_match_path <- find_rstudio_root_file("data", "local", "bmde_dwc_similar_terms.csv")
+bmde_dwc_similar_match <- read_csv(bmde_dwc_similar_match_path)
+bmde_dwc_similar_match
+```
+
+Pull in the BMDE descriptions and TDWG definitions for the above terms, where applicable, and write to CSV.
+
+```{r}
+bmde_dwc_similar <- bmde_dwc_similar_match |> left_join(bmde_column_selection, by = "bmde_field_name") |> left_join(dwc_column_selection, by = "dwc_term_name")
+bmde_dwc_similar_path <- find_rstudio_root_file("data", "processed", "bmde_dwc_similar_terms_definitions.csv")
+write_csv(bmde_dwc_similar, bmde_dwc_similar_path)
+bmde_dwc_similar
+```
+
+## DwC Terms Added Since 2009
 
 The [AKN paper](https://research.fs.usda.gov/treesearch/36765) introducing BMDE was published in 2009, though it sounds as though the BMDE standard may have been developed and circulated online around 2005 or 2006. 
 
-The first release of DwC was 2009-10-09, though there are dates earlier than this for terms in the above `term_versions.csv`.
+The first release of DwC was 2009-10-09, though there are dates earlier than this for terms in the TDWG `term_versions.csv` file.
 
-We will first load and take a look at the first rows in the `term_versions.csv`.
+Show the list of terms minted since 2009-10-09.
 
-
-library(tidyr)
-library(stringr)
-library(knitr)
-
-TERM_VERSIONS_URL <- "https://github.com/tdwg/dwc/raw/refs/heads/master/vocabulary/term_versions.csv"
-BMDE_FIELDS_CSV <- "data/external/bmde_2.00_fields.csv"
+```{r}
 DWC_RATIFIED <- as.Date("2009-10-09") # TDWG ratification of the first DwC standard
-TODAY <- Sys.Date()
+source(find_rstudio_root_file("functions", "dwc_minted_after.R"))
+new_terms <- dwc_minted_after(dwc_terms, DWC_RATIFIED)                    # strictly after
+# new_terms <- dwc_minted_after(dwc_terms, "2021-07-15", inclusive = TRUE)  # on or after
+new_terms
 ```
+This list includes duplicates. To view the first row only in the case of duplicates:
 
 ```{r}
-term_versions_raw <- read.csv(TERM_VERSIONS_URL, na.strings = "", stringsAsFactors = FALSE)
-head(term_versions_raw)
+new_terms |> distinct(term_name, .keep_all = TRUE)
 ```
-```{r}
-nrow(term_versions_raw)
-```
-
-So we see that each row gives an iri identifying a version of a given DwC term. Rows have the version's publication date in a separate column, and the status column tells us whether this version of the term has been superseded, recommended (current), or deprecated.
-
-Reformat dates and strip the '#-<int>' version from the iri into a new dataframe
-
-```{r}
-term_versions <- term_versions_raw |>
-  mutate(
-    issued = as.Date(issued, format = "%Y-%m-%d"),
-    namespace = str_remove(term_iri, "[^/#]+$")
-  )
-head(term_versions)
-```
-
-Function to get the terms that were in use on a given date.
-```{r}
-dwc_snapshot <- function(on_date) {
-  term_versions |>
-    filter(issued <= on_date) |>
-    arrange(issued) |>
-    group_by(term_iri) |>
-    slice_tail(n = 1) |>
-    ungroup() |>
-    filter(status != "deprecated")
-}
-```
-
-Now we can get the terms in use in 2009 vs those in use today.
-```{r}
-dwc_2009 <- dwc_snapshot(DWC_RATIFIED)
-dwc_today <- dwc_snapshot(TODAY)
-```
-
-Next, get the 
 
 
 

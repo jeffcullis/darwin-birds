@@ -1,0 +1,23 @@
+bmde_field_name,dwc_term_name,match_type,match_notes
+GlobalUniqueIdentifier,occurrenceID,similar,Both are unique record IDs
+HigherTaxon,higherClassification,similar,Same concept - different DwC version naming
+InfraspecificRank,taxonRank,similar,Overlapping concept
+InfraspecificRank,verbatimTaxonRank,similar,Overlapping concept
+ScientificNameAuthor,scientificNameID,similar,Weak - no direct author field in occurrence
+GeodeticDatum,verbatimSRS,similar,Both describe the coordinate reference system
+YearCollected,year,similar,Same
+MonthCollected,month,similar,Same
+DayCollected,day,similar,Same
+TimeCollected,eventTime,similar,
+JulianDay,startDayOfYear,similar,Same concept
+Collector,recordedBy,similar,
+CollectorNumber,recordNumber,similar,
+OriginalCoordinatesSystem,verbatimCoordinateSystem,similar,
+GeoreferenceMethod,georeferenceProtocol,similar,
+GeoreferenceReferences,georeferenceSources,similar,
+Remarks,occurrenceRemarks,similar,Split across two fields in occurrence
+Remarks,eventRemarks,similar,Split across two fields in occurrence
+ProtocolType,samplingProtocol,similar,Same
+CommonName,vernacularName,similar,Same
+RelatedInformation,associatedReferences,similar,Approximate
+ImageURL,mediaType,similar,Weak - no direct image URL field

@@ -79,7 +79,7 @@ Next, for each of the term identifiers (IRIs) in the `tdwg_terms` dataframe, add
 
 ```{r}
 source(find_root_file("functions", "dwc_minted_on.R", criterion = is_rstudio_project))
-tdwg_terms <- add_dwc_minted_on(tdwg_terms, term_versions_df)
+tdwg_terms <- add_dwc_minted_on(tdwg_terms, term_versions)
 head(tdwg_terms)
 ```
 
@@ -121,8 +121,8 @@ It's not clear yet whether we will plan to make use of the IRI terms. It seems t
 Towards simplifying this term list somewhat, we will next run a function that will merge the duplicated terms, and add extra columns for the IRI version in the case where there is duplication: qualified_name_iri, identifier_iri, link_iri, class_iri, class_link_iri, sets_iri. In the case where the duplicated
 
 ```{r}
-source(find_rstudio_root_file("functions", "dwc_iri_terms.R"))
-tdwg_terms_unique <- merge_dwc_iri_terms(tdwg_terms)
+source(find_rstudio_root_file("functions", "dwc_unique_terms.R"))
+tdwg_terms_unique <- merge_dwc_unique_terms(tdwg_terms)
 head(tdwg_terms_unique)
 ```
 

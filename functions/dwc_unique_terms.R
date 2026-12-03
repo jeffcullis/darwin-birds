@@ -7,22 +7,23 @@
 # (e.g. dwc:behavior) and once as its IRI-valued counterpart (dwciri:behavior).
 # For each duplicated term_name, the plain row is kept and the IRI row's
 # qualified_name, identifier, link, class, class_link and sets are copied into
-# qualified_name_iri, identifier_iri, link_iri, class_iri, class_link_iri and
-# sets_iri. The IRI row is then dropped, leaving one row per term_name.
+# qualified_name_secondary, identifier_secondary, link_secondary, class_secondary
+# , class_link_secondary and sets_secondary. The IRI row is then dropped, 
+# leaving one row per term_name.
 #
 # A row counts as the IRI variant when its namespace ends in "iri" (dwciri,
 # chronoiri, ecoiri) or its class is "UseWithIRI" (which catches
 # dcterms:language vs dc:language). If neither or both rows of a pair look
 # like the IRI variant (e.g. dwc:protocolReferences vs
 # eco:protocolReferences), the choice is arbitrary: the row that comes first in
-# `tdwg_terms` is kept and the later one fills the `*_iri` columns.
+# `tdwg_terms` is kept and the later one fills the `*_secondary` columns.
 #
-# Rows whose term_name is not duplicated get NA in the `*_iri` columns.
+# Rows whose term_name is not duplicated get NA in the `*_secondary` columns.
 #
 # Usage:
-#   source(rprojroot::find_root_file("functions", "dwc_iri_terms.R",
+#   source(rprojroot::find_root_file("functions", "dwc_unique_terms.R",
 #     criterion = rprojroot::is_rstudio_project))
-#   tdwg_terms <- merge_dwc_iri_terms(tdwg_terms)
+#   tdwg_terms <- merge_dwc_unique_terms(tdwg_terms)
 
 dwc_iri_cols <- c("qualified_name", "identifier", "link", "class",
                   "class_link", "sets")
@@ -30,7 +31,7 @@ dwc_iri_cols <- c("qualified_name", "identifier", "link", "class",
 # Return `tdwg_terms` with one row per term_name and the `*_iri` columns
 # added (see above). Needs term_name, qualified_name, identifier, link,
 # class, class_link and sets columns.
-merge_dwc_iri_terms <- function(tdwg_terms) {
+merge_dwc_unique_terms <- function(tdwg_terms) {
   missing_cols <- setdiff(c("term_name", dwc_iri_cols), names(tdwg_terms))
   if (length(missing_cols) > 0) {
     stop("tdwg_terms is missing column(s): ", paste(missing_cols, collapse = ", "))
@@ -57,7 +58,7 @@ merge_dwc_iri_terms <- function(tdwg_terms) {
                        tdwg_terms$term_name[!secondary])
   out <- tdwg_terms[!secondary, , drop = FALSE]
   for (col in dwc_iri_cols) {
-    iri_col <- paste0(col, "_iri")
+    iri_col <- paste0(col, "_secondary")
     out[[iri_col]] <- NA_character_
     out[[iri_col]][primary_idx] <- as.character(tdwg_terms[[col]][secondary])
   }

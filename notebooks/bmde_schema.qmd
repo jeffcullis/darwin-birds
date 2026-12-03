@@ -56,7 +56,7 @@ membership <- bmde |>
   reduce(full_join, by = "field") |>
   mutate(across(starts_with("in_"), function(x) coalesce(x, FALSE)))
 
-  head(membership)
+  membership
 ```
 
 Build a lookup df mapping terms to their descriptions.
@@ -67,7 +67,7 @@ descriptions <- bmde[c("ext", "std", "min")] |>
   bind_rows() |>
   distinct(field, .keep_all = TRUE)
 
-head(descriptions)
+descriptions
 ```
 
 Join on the field column to add the descriptions and a 'set summary' string column using the last two dfs above.
@@ -87,7 +87,7 @@ fields <- membership |>
   arrange(match(field, bmde$ext$field)) |>
   select(field, in_min, in_std, in_ext, sets, description)
 
-head(fields)
+fields
 ```
 
 Summarize the number of fields that are members of each combination of sets.
