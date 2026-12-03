@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.9.38">
+<meta name="generator" content="quarto-1.10.19">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -12,10 +12,13 @@
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
 */
-code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -38,10 +41,10 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-7b82a6119144b28700c9a8a4de5fe37f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-445b8638c3d06994fee0907d791121c4.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -106,8 +109,25 @@ ul.task-list li input[type="checkbox"] {
 
 
 <p>Note: see the <code>notebooks/</code> subfolder in the repository for a current list of all files.</p>
-<p><a href="./bmde_schema.html">BMDE Schema</a> * Pulls down BMDE tables from the NatureCounts website, including minimum, standard, and extended lists. * Saves these CSVs to the <code>data/external</code> subfolder. * Compiles the terms and builds a column showing which sets (min,std,ext) each term comes from. * Writes the compiled table to a CSV in <code>data/processed</code> subfolder.</p>
-<p><a href="./tdwg_dwc_terms.html">TDWG DwC Terms</a> * Downloads and imports TDWG DwC term definitions from * DwC quick reference guide website * Various subsets of DwC terms defined in the TDWG DwC GitHub repo * The <code>term_versions.csv</code> file in the repo * Compiles the term information into a single dataframe/output CSV with ~500 terms * Identifies 113 terms where term_name is duplicated but term identifier (iri) differs. * Writes a table/CSV where 387 TDWG term names are unique, moving duplicated term information to `*_secondary* columns.</p>
+<p><a href="./bmde_schema.html">BMDE Schema</a></p>
+<ul>
+<li>Pulls down BMDE tables from the NatureCounts website, including minimum, standard, and extended lists.</li>
+<li>Saves these CSVs to the <code>data/external</code> subfolder.</li>
+<li>Compiles the terms and builds a column showing which sets (min,std,ext) each term comes from.</li>
+<li>Writes the compiled table to a CSV in <code>data/processed</code> subfolder.</li>
+</ul>
+<p><a href="./tdwg_dwc_terms.html">TDWG DwC Terms</a></p>
+<ul>
+<li>Downloads and imports TDWG DwC term definitions from
+<ul>
+<li>DwC quick reference guide website</li>
+<li>Various subsets of DwC terms defined in the TDWG DwC GitHub repo</li>
+<li>The <code>term_versions.csv</code> file in the repo</li>
+</ul></li>
+<li>Compiles the term information into a single dataframe/output CSV with ~500 terms</li>
+<li>Identifies 113 terms where term_name is duplicated but term identifier (iri) differs.</li>
+<li>Writes a table/CSV where 387 TDWG term names are unique, moving duplicated term information to `*_secondary* columns.</li>
+</ul>
 <p><a href="./gbif_dwc_terms.html">GBIF DwC Terms</a> * Downloads the list of ~250 DwC terms from the GBIF API to a table/CSV file. * Adds a gbif_* prefix to the column names and then merges with the TDWG DwC term table * Writes the merged table to a CSV * Presence/absence comparison of terms between TDWG and GBIF sources</p>
 <p><a href="./bmde_dwc_comparison.html">BMDE DwC Comparison</a> * Loads combined GBIF/TDWG DwC term data from CSV * Loads BMDE schema data from CSV * Identifies 40 terms that are identical up to differences in capitalization</p>
 

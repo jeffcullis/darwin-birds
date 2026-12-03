@@ -1,36 +1,44 @@
 ---
 title: "Darwin Core and BMDE Notebooks"
 format: html
+editor: 
+  markdown: 
+    wrap: 72
 ---
 
-Note: see the `notebooks/` subfolder in the repository for a current list of all files.
+Note: see the [notebooks](https://github.com/jeffcullis/darwin-birds/tree/main/notebooks) subfolder in the repository for a current list of all files.
 
 [BMDE Schema](bmde_schema.qmd)
-* Pulls down BMDE tables from the NatureCounts website, including minimum, standard, and extended lists.
-* Saves these CSVs to the `data/external` subfolder.
-* Compiles the terms and builds a column showing which sets (min,std,ext) each term comes from.
-* Writes the compiled table to a CSV in `data/processed` subfolder.
+
+- Pulls down BMDE tables from the NatureCounts website, including
+  minimum, standard, and extended lists.
+- Saves these CSVs to the `data/external` subfolder.
+- Compiles the terms and builds a column showing which sets
+  (min,std,ext) each term comes from.
+- Writes the compiled table to a CSV in `data/processed` subfolder.
 
 [TDWG DwC Terms](tdwg_dwc_terms.qmd)
-* Downloads and imports TDWG DwC term definitions from
-  * DwC quick reference guide website
-  * Various subsets of DwC terms defined in the TDWG DwC GitHub repo
-  * The `term_versions.csv` file in the repo
-* Compiles the term information into a single dataframe/output CSV with ~500 terms
-* Identifies 113 terms where term_name is duplicated but term identifier (iri) differs.
-* Writes a table/CSV where 387 TDWG term names are unique, moving duplicated term information to `*_secondary* columns.
+
+- Downloads and imports TDWG DwC term definitions from
+  - DwC quick reference guide website
+  - Various subsets of DwC terms defined in the TDWG DwC GitHub repo
+  - The `term_versions.csv` file in the repo
+- Compiles the term information into a single dataframe/output CSV with
+  \~500 terms
+- Identifies 113 terms where term_name is duplicated but term identifier
+  (iri) differs.
+- Writes a table/CSV where 387 TDWG term names are unique, moving
+  duplicated term information to \*\_secondary columns.
 
 [GBIF DwC Terms](gbif_dwc_terms.qmd)
-* Downloads the list of ~250 DwC terms from the GBIF API to a table/CSV file.
-* Adds a gbif_* prefix to the column names and then merges with the TDWG DwC term table
-* Writes the merged table to a CSV
-* Presence/absence comparison of terms between TDWG and GBIF sources
+
+- Downloads the list of \~250 DwC terms from the GBIF API to a table/CSV file.
+- Adds a gbif\_\* prefix to the column names and then merges with the TDWG DwC term table
+- Writes the merged table to a CSV
+- Presence/absence comparison of terms between TDWG and GBIF sources
 
 [BMDE DwC Comparison](bmde_dwc_comparison.qmd)
-* Loads combined GBIF/TDWG DwC term data from CSV
-* Loads BMDE schema data from CSV
-* Identifies 40 terms that are identical up to differences in capitalization
 
-
-
-
+- Loads combined GBIF/TDWG DwC term data from CSV
+- Loads BMDE schema data from CSV
+- Identifies 40 terms that are identical up to differences in capitalization

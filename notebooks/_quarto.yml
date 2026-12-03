@@ -1,6 +1,11 @@
 project:
   type: website
   output-dir: ../docs
+  render:
+    - bmde_schema.qmd
+    - tdwg_dwc_terms.qmd
+    - gbif_dwc_terms.qmd
+    - bmde_dwc_comparison.qmd
 
 website:
   title: "Darwin Core and BMDE"
