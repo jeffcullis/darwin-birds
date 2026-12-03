@@ -62,10 +62,10 @@ tdwg_terms$tdwg = TRUE
 
 ## Merging GBIF and TDWG Term Lists
 
-Use a `full_join()` to get all rows from both tdwg_terms and gbif_terms, matching on tdwg_terms.identifier = gbif_terms.qualified_name where possible.
+Use a `full_join()` to get all rows from both tdwg_terms and gbif_terms, matching on tdwg_terms.identifier = gbif_terms.gbif_qualified_name where possible. Note that the gbif_qualified_name column will not be present in the output dataframe, but is instead coalesced into the 'identifier' column along with the TDWG term identifiers.
 
 ```{r}
-tdwg_gbif_terms = full_join(tdwg_terms, gbif_terms, by = c("identifier" = "gbif_qualified_name"))
+tdwg_gbif_terms <- full_join(tdwg_terms, gbif_terms, by = c("identifier" = "gbif_qualified_name"))
 tdwg_gbif_terms
 ```
 
@@ -75,6 +75,13 @@ Set the tdwg values that are NA to FALSE, and do the same for gbif.
 tdwg_gbif_terms$tdwg[is.na(tdwg_gbif_terms$tdwg)] <- FALSE
 tdwg_gbif_terms$gbif[is.na(tdwg_gbif_terms$gbif)] <- FALSE
 ```
+
+Create a combined GBIF/TDWG term name column that is populated with the common term name, the TDWG-only term name, or the GBIF-only simple name, depending on which terms are defined.
+
+```{r}
+tdwg_gbif_terms <- tdwg_gbif_terms |> mutate(tdwg_gbif_term_name = coalesce(term_name, gbif_simple_name))
+```
+                                            
 
 Write the data frame to a CSV file.
 
@@ -100,3 +107,6 @@ List the terms present in both TDWG and GBIF.
 ```{r}
 tdwg_gbif_terms |> filter(tdwg == TRUE, gbif == TRUE) |> select(term_name, identifier, class)
 ```
+
+Note there may be some instances where the TDWG term_name matches a gbif_simple_name, but none of the associated identifiers / gbif_qualified_names match.
+

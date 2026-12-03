@@ -71,11 +71,11 @@ First, download the `term_versions.csv` file from the TDWG Github repo to `data/
 term_versions_url <- "https://github.com/tdwg/dwc/raw/refs/heads/master/vocabulary/term_versions.csv"
 term_versions_path <- find_root_file("data", "external", "tdwg", "term_versions.csv", criterion = is_rstudio_project)
 curl_download(term_versions_url, term_versions_path)
-term_versions_df <- read_csv(term_versions_path)
-head(term_versions_df)
+term_versions <- read_csv(term_versions_path)
+head(term_versions)
 ```
 
-Next, for each of the terms in the `tdwg_terms` dataframe, add the date that this term was minted as a new column in the dataframe.
+Next, for each of the term identifiers (IRIs) in the `tdwg_terms` dataframe, add the date that the corresponding term_iri in the term_versions was minted as a new column in the dataframe.
 
 ```{r}
 source(find_root_file("functions", "dwc_minted_on.R", criterion = is_rstudio_project))
@@ -116,7 +116,7 @@ Nearly all of the duplicated terms have one term definition for the standard ver
 | eco:absentTaxa         | ecoiri:absentTaxa      | MachineObservation |
 | dwc:protocolReferences | eco:protocolReferences | Survey             |
 
-It's not clear yet whether we will plan to make use of the IRI terms. It seems they may have advantages when dealing with automated tools. More information about IRI can be found in the [Darwin Core RDF Guide](https://dwc.tdwg.org/rdf/).
+It's not clear yet whether we will plan to make use of the IRI terms. It seems they may have advantages when dealing with automated tools, and GBIF may also be making use of them. More information about IRI can be found in the [Darwin Core RDF Guide](https://dwc.tdwg.org/rdf/).
 
 Towards simplifying this term list somewhat, we will next run a function that will merge the duplicated terms, and add extra columns for the IRI version in the case where there is duplication: qualified_name_iri, identifier_iri, link_iri, class_iri, class_link_iri, sets_iri. In the case where the duplicated
 

@@ -1,5 +1,5 @@
 ---
-title: "bmde_dwc_evolution.qmd"
+title: "Relating Terms Between Darwin Core and BMDE"
 format:
   html:
     toc: true
@@ -10,12 +10,51 @@ execute:
   message: false
 ---
 
-# Darwin Core Term Versions
+```{r}
+library(dplyr)
+library(readr)
+library(rprojroot)
+```
 
-The Darwin Core terms are versioned in GitHub here:
-https://github.com/tdwg/dwc/raw/refs/heads/master/vocabulary/term_versions.csv
+Note that the [BMDE Schema](bmde_schema.qmd), [TDWG DwC Terms](tdwg_dwc_terms.qmd), and [GBIF DwC Terms](gbif_dwc_terms.qmd) notebooks must be run prior to running the cells in this notebook.
 
-Also downloaded BMDE 2.00 to `data/external`.
+## Load Datasets
+
+Start with the standard BMDE 2.0 term set, and the combined GBIF/TDWG term set that includes IRI-related duplicates.
+
+```{r}
+bmde_terms_path <- find_rstudio_root_file("data", "external", "BMDE2.00.csv")
+bmde_terms <- read_csv(bmde_terms_path)
+dwc_terms_path <- find_rstudio_root_file("data", "processed", "tdwg_gbif_dwc_terms.csv")
+dwc_terms <- read_csv(dwc_terms_path)
+```
+
+## Term Names in Common
+
+Check for term names in common between BMDE and DwC term lists, irrespective of capitalization.
+
+```{r}
+common_names <- intersect(tolower(bmde_terms$field), tolower(dwc_terms$gbif_tdwg_term_name))
+common_names
+```
+
+Any duplicates in the above list?
+
+```{r}
+unique(common_names[duplicated(common_names)])
+```
+
+Pull the BMDE term name and some TDWG/GBIF details for the terms that are in common.
+
+```{r}
+bmde_column_selection <- bmde_terms |> mutate(term_lc = tolower(field)) |> select(term_lc, bmde_field_name = field, bmde_field_description = description)
+dwc_column_selection <- dwc_terms |> mutate(term_lc = tolower(tdwg_gbif_term_name)) |> select(term_lc, dwc_term_name = tdwg_gbif_term_name, dwc_id = identifier, tdwg, gbif, tdwg_class = class, tdwg_sets = sets, gbif_group)
+bmde_dwc_common <- inner_join(bmde_column_selection, dwc_column_selection, by = "term_lc")
+```
+
+BMDE terms that are not in any DwC term list.
+
+## 'Recent' DwC Terms
 
 The [AKN paper](https://research.fs.usda.gov/treesearch/36765) introducing BMDE was published in 2009, though it sounds as though the BMDE standard may have been developed and circulated online around 2005 or 2006. 
 
@@ -23,8 +62,7 @@ The first release of DwC was 2009-10-09, though there are dates earlier than thi
 
 We will first load and take a look at the first rows in the `term_versions.csv`.
 
-```{r}
-library(dplyr)
+
 library(tidyr)
 library(stringr)
 library(knitr)
