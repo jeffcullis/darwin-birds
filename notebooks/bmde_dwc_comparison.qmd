@@ -3,8 +3,7 @@ title: "Relating Terms Between Darwin Core and BMDE"
 format:
   html:
     toc: true
-    code-fold: true
-    df-print: kable
+
 execute:
   warning: false
   message: false
