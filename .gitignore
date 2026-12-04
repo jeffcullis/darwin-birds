@@ -27,8 +27,7 @@ Thumbs.db
 data/raw/*.csv
 data/raw/*.xlsx
 data/raw/*.json
-data/processed/*.rds
-data/processed/*.csv
+data/interim/*.csv
 
 # Model files
 models/testing/*.rds
